@@ -1,0 +1,1193 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "owner": "Robinson Ochoa",
+    "updated": "2026-10-26",
+    "source": "Career story doc (Draft v1), confirmed with Robinson in conversation",
+    "conventions": {
+      "ids": "Human-readable slugs. An importer maps them to UUIDs for the career schema.",
+      "dates": "ISO 'YYYY-MM' or 'YYYY'. date_precision says how exact; 'approx' means confirm before publishing.",
+      "confidence": "Every metric carries one: measured | calculated | estimate | self_reported.",
+      "mirrors": "experiences, educations, certifications, projects, technologies, skills, professional_pillars, master_career_paths, languages mirror career.* tables. story + outcomes + links are a narrative layer the DB schema does not have yet."
+    }
+  },
+  "profile": {
+    "full_name": "Robinson Ochoa",
+    "preferred_name": "Robinson",
+    "handle": "robinsk8a",
+    "brand": "R8a (Robinson 8a, read 'Ocho-a')",
+    "location": "Pereira, Colombia (remote, US clients)",
+    "positioning_line": "I turn recurring bottlenecks into self-serve tools.",
+    "social_links": {
+      "website": "https://robinsk8a.com",
+      "github": "https://github.com/robinsk8a",
+      "behance": null
+    }
+  },
+  "languages": [
+    {
+      "language": "Spanish",
+      "proficiency": "native"
+    },
+    {
+      "language": "English",
+      "proficiency": "advanced",
+      "note": "C1"
+    }
+  ],
+  "master_career_paths": [
+    {
+      "slug": "design-engineer",
+      "title": "Design Engineer",
+      "is_primary": true,
+      "headline": "I turn recurring bottlenecks into self-serve tools.",
+      "summary": "Industrial engineer turned design engineer: sees the waste in a process, designs the fix, and builds it.",
+      "pillars": [
+        {
+          "pillar": "automation-and-tools",
+          "emphasis_weight": 9
+        },
+        {
+          "pillar": "frontend-and-accessibility",
+          "emphasis_weight": 8
+        },
+        {
+          "pillar": "visual-and-brand-design",
+          "emphasis_weight": 6
+        },
+        {
+          "pillar": "business-and-systems",
+          "emphasis_weight": 5
+        }
+      ]
+    }
+  ],
+  "professional_pillars": [
+    {
+      "slug": "automation-and-tools",
+      "title": "Process Automation & Internal Tools",
+      "summary": "Turns repetitive, error-prone work into tools other people can use.",
+      "projects": [
+        "oshop-dev-tools",
+        "warranty-workflow",
+        "ai-migration-skill-system",
+        "dian-validation-scraper",
+        "el-punto-layout-automation"
+      ]
+    },
+    {
+      "slug": "frontend-and-accessibility",
+      "title": "Frontend & Accessibility",
+      "summary": "Standards-based, accessible, responsive interfaces, and teaching others to build them.",
+      "projects": [
+        "site-migrations",
+        "accessibility-training-series",
+        "ai-migration-skill-system",
+        "react-portfolio"
+      ]
+    },
+    {
+      "slug": "visual-and-brand-design",
+      "title": "Visual & Brand Design",
+      "summary": "Works inside a brand's voice: identity manuals, campaigns, logos.",
+      "projects": [
+        "cotecnova-brand-identity-manual",
+        "fathers-day-2022-campaign",
+        "koen-brand-content",
+        "r8a-logo"
+      ]
+    },
+    {
+      "slug": "business-and-systems",
+      "title": "Business & Systems Thinking",
+      "summary": "Measures processes and checks whether an idea survives the numbers.",
+      "projects": [
+        "warehouse-rail-crane",
+        "electric-motorcycle-feasibility",
+        "career-graph-platform"
+      ]
+    }
+  ],
+  "story": {
+    "through_line": "I'm an industrial engineer who never left the factory floor; I just moved it online. Wherever people lose hours to repetitive work, I build the tool that gives them back.",
+    "chapters": [
+      {
+        "slug": "ch1-seeing-systems",
+        "order": 1,
+        "title": "Learning to see systems",
+        "period": {
+          "end": "2017"
+        },
+        "hook": "Measure the process, then redesign it.",
+        "summary": "Industrial engineering at UCP: a rail-and-crane warehouse prototype (8-30% more capacity) and a feasibility study that taught me an idea must survive investors' numbers.",
+        "entities": [
+          "ucp-industrial-engineering",
+          "warehouse-rail-crane",
+          "electric-motorcycle-feasibility"
+        ]
+      },
+      {
+        "slug": "ch2-how-things-sell",
+        "order": 2,
+        "title": "Learning how things sell",
+        "period": {
+          "start": "2018",
+          "end": "2020"
+        },
+        "hook": "One sale in a year taught more than a win would have.",
+        "summary": "Marketing studies at COTECNOVA and co-founding Koen LifeStyle. I funded it, led it, designed for it, read the numbers and closed it.",
+        "entities": [
+          "cotecnova-marketing-technician",
+          "koen-lifestyle",
+          "koen-brand-content"
+        ]
+      },
+      {
+        "slug": "ch3-print-to-code",
+        "order": 3,
+        "title": "From print to code",
+        "period": {
+          "start": "2019-06",
+          "end": "2021-06"
+        },
+        "hook": "Making templates look better pulled me beneath the surface.",
+        "summary": "Marketing designer at COTECNOVA through the pandemic; first CSS experiments in email and WordPress templates; El Punto, where repetitive layout work became my first Python automation.",
+        "entities": [
+          "cotecnova-internship",
+          "cotecnova-designer",
+          "cotecnova-brand-identity-manual",
+          "el-punto",
+          "el-punto-layout-automation"
+        ]
+      },
+      {
+        "slug": "ch4-teaching-himself",
+        "order": 4,
+        "title": "Teaching myself to build",
+        "period": {
+          "start": "2021-07",
+          "end": "2024-03"
+        },
+        "hook": "A scraper for my sister taught me HTML.",
+        "summary": "Freelance social media design; Platzi Python and data courses; a DIAN validation scraper that replaced 3-4 days of manual checks; my first web portfolio.",
+        "entities": [
+          "freelance-design",
+          "fathers-day-2022-campaign",
+          "platzi-python-path",
+          "platzi-data-courses",
+          "dian-validation-scraper",
+          "first-web-portfolio"
+        ]
+      },
+      {
+        "slug": "ch5-platform-specialist",
+        "order": 5,
+        "title": "Turning bottlenecks into tools",
+        "period": {
+          "start": "2024-03"
+        },
+        "hook": "100+ site migrations, and a tool for every bottleneck I hit twice.",
+        "summary": "Contractor on Nationwide Marketing Group's platform team: site migrations, a SvelteKit dev tools platform, a warranty data workflow, an AI skill system and a 4+ month accessibility training series.",
+        "entities": [
+          "nationwide",
+          "site-migrations",
+          "oshop-dev-tools",
+          "warranty-workflow",
+          "ai-migration-skill-system",
+          "accessibility-training-series",
+          "chrome-data-extension",
+          "account-setup-automation"
+        ]
+      },
+      {
+        "slug": "ch6-own-platform",
+        "order": 6,
+        "title": "Building my own platform",
+        "period": {
+          "start": "2026"
+        },
+        "hook": "Applying the same method to my own career data.",
+        "summary": "A data-first career graph (PostgreSQL, Go, SvelteKit), a React portfolio that will run on it, and the R8a personal brand. Direction: Design Engineering, where the creative process and the code meet.",
+        "entities": [
+          "career-graph-platform",
+          "react-portfolio",
+          "r8a-logo"
+        ]
+      }
+    ]
+  },
+  "educations": [
+    {
+      "slug": "ucp-industrial-engineering",
+      "institution": "Universidad Catolica de Pereira",
+      "degree": "B.S. Industrial Engineering",
+      "field_of_study": "Industrial Engineering",
+      "start_date": null,
+      "end_date": "2017",
+      "date_precision": "year",
+      "technologies": [
+        "python"
+      ],
+      "skills": [
+        "process-analysis",
+        "feasibility-analysis",
+        "market-research"
+      ]
+    },
+    {
+      "slug": "cotecnova-marketing-technician",
+      "institution": "COTECNOVA",
+      "degree": "Marketing and Sales Technician",
+      "field_of_study": "Marketing",
+      "start_date": "2018",
+      "end_date": "2020",
+      "date_precision": "year",
+      "skills": [
+        "marketing-strategy",
+        "market-research"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "slug": "platzi-python-path",
+      "name": "Python programming path",
+      "issuing_organization": "Platzi",
+      "issue_date": "2022",
+      "date_precision": "approx",
+      "technologies": [
+        "python"
+      ]
+    },
+    {
+      "slug": "platzi-data-courses",
+      "name": "Data analysis and data science courses",
+      "issuing_organization": "Platzi",
+      "issue_date": "2022",
+      "date_precision": "approx",
+      "technologies": [
+        "python",
+        "pandas"
+      ],
+      "skills": [
+        "data-analysis"
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "slug": "koen-lifestyle",
+      "company": "Koen LifeStyle",
+      "role": "Co-founder",
+      "start_date": "2018-06",
+      "end_date": "2019-06",
+      "date_precision": "approx",
+      "description": "Social-media-first custom T-shirt brand. Principal founder: funded most of it, set direction, led the team and marketing, then took over graphic concepts and social posts. Closed after one sale in about a year of marketing.",
+      "lessons": "An idea is not automatically a good idea. Define your value sharply; markets are full of competitors with better products, quality and prices. Learn inside companies before the next venture.",
+      "skills": [
+        "leadership",
+        "marketing-strategy",
+        "graphic-design",
+        "social-media-marketing"
+      ]
+    },
+    {
+      "slug": "cotecnova-internship",
+      "company": "COTECNOVA",
+      "role": "Marketing Design Intern",
+      "start_date": "2019-06",
+      "end_date": "2020",
+      "date_precision": "approx",
+      "description": "Professional internship with the marketing team; built the institution's brand identity manual. Went remote in March 2020.",
+      "skills": [
+        "brand-identity",
+        "graphic-design"
+      ]
+    },
+    {
+      "slug": "cotecnova-designer",
+      "company": "COTECNOVA",
+      "role": "Marketing Designer",
+      "start_date": "2020",
+      "end_date": "2020",
+      "date_precision": "approx",
+      "description": "Print and digital design: brochures, planners, billboards, social assets, Mailchimp campaigns, WordPress updates. First CSS experiments. Contract not extended due to pandemic spending cuts.",
+      "technologies": [
+        "css",
+        "wordpress",
+        "mailchimp",
+        "illustrator",
+        "photoshop"
+      ],
+      "skills": [
+        "graphic-design",
+        "email-design"
+      ]
+    },
+    {
+      "slug": "el-punto",
+      "company": "El Punto",
+      "role": "Designer, Social Media Manager & Media Buyer",
+      "start_date": "2021-01",
+      "end_date": "2021-06",
+      "date_precision": "approx",
+      "description": "Mid-sized retail group in Cartago, Valle. Main accounts El Punto Stores and Gepcol Claro; light website maintenance; first Python automation. Left after about six months to grow technical skills.",
+      "technologies": [
+        "python",
+        "illustrator",
+        "photoshop"
+      ],
+      "skills": [
+        "social-media-marketing",
+        "media-buying",
+        "graphic-design"
+      ]
+    },
+    {
+      "slug": "freelance-design",
+      "company": "Freelance",
+      "role": "Graphic & Social Media Designer",
+      "start_date": "2022-06",
+      "end_date": "2024-03",
+      "date_precision": "month",
+      "note": "Recurring social media work since mid-2021; formal freelance from Jun 2022.",
+      "description": "Social media compositions for clients in education, fashion, restaurants, immigration, retail and e-commerce. No client web work.",
+      "technologies": [
+        "illustrator",
+        "photoshop"
+      ],
+      "skills": [
+        "graphic-design",
+        "social-media-marketing",
+        "brand-adaptation"
+      ]
+    },
+    {
+      "slug": "nationwide",
+      "company": "Nationwide Marketing Group",
+      "role": "Platform Specialist & Frontend (Contract)",
+      "start_date": "2024-03",
+      "end_date": null,
+      "is_current": true,
+      "date_precision": "month",
+      "description": "Migrates member retailers' websites to an in-development CMS-like platform, validating data and working around platform limits with CSS and JavaScript. Builds tools for recurring bottlenecks and trained teammates on accessibility.",
+      "technologies": [
+        "html",
+        "css",
+        "javascript",
+        "bootstrap",
+        "sveltekit",
+        "python",
+        "fastapi",
+        "pandas",
+        "excel",
+        "playwright"
+      ],
+      "skills": [
+        "accessibility-wcag",
+        "process-automation",
+        "technical-training",
+        "data-validation"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "warehouse-rail-crane",
+      "title": "Rail-and-crane high-density warehouse",
+      "project_type": "system",
+      "context": "ucp-industrial-engineering",
+      "start_date": "2016",
+      "date_precision": "approx",
+      "description": "Engineering-fair prototype of a high-density storage system using rails and a crane instead of forklift aisles.",
+      "skills": [
+        "process-analysis"
+      ]
+    },
+    {
+      "slug": "electric-motorcycle-feasibility",
+      "title": "Electric motorcycle factory feasibility study",
+      "project_type": "system",
+      "context": "ucp-industrial-engineering",
+      "start_date": "2017",
+      "date_precision": "year",
+      "description": "Degree project: a Pereira factory for a roofed electric motorcycle with a wind-energy recharging concept. Solo study of parts, suppliers, prices, market surveys and return.",
+      "skills": [
+        "feasibility-analysis",
+        "market-research"
+      ]
+    },
+    {
+      "slug": "koen-brand-content",
+      "title": "Koen LifeStyle brand content",
+      "project_type": "component",
+      "context": "koen-lifestyle",
+      "start_date": "2018-06",
+      "date_precision": "approx",
+      "description": "Graphic concepts, social posts, video series and campaigns for Instagram and Facebook.",
+      "skills": [
+        "graphic-design",
+        "social-media-marketing"
+      ]
+    },
+    {
+      "slug": "cotecnova-brand-identity-manual",
+      "title": "COTECNOVA brand identity manual",
+      "project_type": "component",
+      "context": "cotecnova-internship",
+      "start_date": "2019",
+      "date_precision": "approx",
+      "description": "Internship project: the institution's brand identity manual.",
+      "skills": [
+        "brand-identity"
+      ]
+    },
+    {
+      "slug": "el-punto-layout-automation",
+      "title": "Illustrator layout automation",
+      "project_type": "component",
+      "context": "el-punto",
+      "start_date": "2021",
+      "date_precision": "approx",
+      "description": "Python script that saved steps straight from an Illustrator file and filled layout variations with different content. Mainly my own tool, and my first working automation.",
+      "technologies": [
+        "python",
+        "illustrator"
+      ],
+      "skills": [
+        "process-automation"
+      ]
+    },
+    {
+      "slug": "fathers-day-2022-campaign",
+      "title": "Father's Day 2022 multi-brand campaign",
+      "project_type": "component",
+      "context": "freelance-design",
+      "start_date": "2022-06",
+      "date_precision": "month",
+      "url": "https://www.behance.net/gallery/147192217/Diseno-Redes-sociales-Multimarca-Dia-del-Padre-2022",
+      "description": "Story-format pieces for six local brands: one message in six brand voices, from flat illustration to moody photography.",
+      "technologies": [
+        "illustrator",
+        "photoshop"
+      ],
+      "skills": [
+        "brand-adaptation",
+        "graphic-design"
+      ]
+    },
+    {
+      "slug": "dian-validation-scraper",
+      "title": "DIAN client data validation scraper",
+      "project_type": "system",
+      "context": "personal",
+      "start_date": "2022-06",
+      "date_precision": "approx",
+      "status": "retired",
+      "description": "Built for my sister's accounting work. Looks up each client ID on the site of Colombia's tax authority (DIAN), fetches the official name, and returns the client list with every name that differs marked (old → official). I built my own rather than run unknown scripts on private data, and retired it when DIAN added a bot check rather than bypass it.",
+      "lessons": "Ethics are part of the design: I wouldn't run unknown scripts on private data, and I retired the tool rather than bypass DIAN's bot check. Scraping also taught me to read a page's structure, and that curiosity pulled me into web development.",
+      "technologies": [
+        "python",
+        "pandas",
+        "beautifulsoup",
+        "playwright",
+        "flask"
+      ],
+      "skills": [
+        "web-scraping",
+        "data-validation",
+        "process-automation"
+      ]
+    },
+    {
+      "slug": "first-web-portfolio",
+      "title": "First web portfolio",
+      "project_type": "system",
+      "context": "personal",
+      "start_date": "2023",
+      "end_date": "2023-12",
+      "date_precision": "approx",
+      "technologies": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "skills": [
+        "web-design"
+      ]
+    },
+    {
+      "slug": "site-migrations",
+      "title": "Retail site migrations",
+      "project_type": "system",
+      "context": "nationwide",
+      "start_date": "2024-03",
+      "is_current": true,
+      "description": "I migrate appliance, furniture and mattress retailers' sites to a new platform myself, validating data and working around platform limits.",
+      "technologies": [
+        "html",
+        "css",
+        "javascript",
+        "bootstrap"
+      ],
+      "skills": [
+        "data-validation",
+        "accessibility-wcag"
+      ]
+    },
+    {
+      "slug": "oshop-dev-tools",
+      "title": "Dev tools platform",
+      "project_type": "system",
+      "context": "nationwide",
+      "start_date": "2024",
+      "date_precision": "approx",
+      "is_current": true,
+      "description": "SvelteKit platform that lets non-developers produce accessible, platform-ready page content without waiting for an engineer: three partner templates (one used on many sites), a review showcase generator, gallery and video embed generators, nav coloring, fixes for service and highlight sections, and a CSV normalizer.",
+      "lessons": "Output that uses the platform's own Bootstrap classes pastes in ready to go, and that is what made people trust it.",
+      "technologies": [
+        "sveltekit",
+        "javascript",
+        "html",
+        "css"
+      ],
+      "skills": [
+        "process-automation",
+        "accessibility-wcag",
+        "ui-design"
+      ],
+      "children": [
+        {
+          "slug": "oshop-template-generator",
+          "title": "Partner templates (Synchrony, Epic Protect, CPS Warranty)",
+          "project_type": "component"
+        },
+        {
+          "slug": "oshop-reviews-generator",
+          "title": "Review showcase generator",
+          "project_type": "component"
+        },
+        {
+          "slug": "oshop-media-generators",
+          "title": "Gallery and video embed generators",
+          "project_type": "component"
+        },
+        {
+          "slug": "oshop-nav-coloring",
+          "title": "Nav coloring",
+          "project_type": "component"
+        },
+        {
+          "slug": "oshop-section-fixes",
+          "title": "Service and highlight section fixes",
+          "project_type": "component"
+        },
+        {
+          "slug": "oshop-csv-normalizer",
+          "title": "CSV normalizer",
+          "project_type": "component"
+        }
+      ]
+    },
+    {
+      "slug": "warranty-workflow",
+      "title": "Extended-warranty import workflow",
+      "project_type": "system",
+      "context": "nationwide",
+      "start_date": "2024",
+      "date_precision": "approx",
+      "status": "temporary until the platform automates it",
+      "description": "Turns warranty price ranges that exist only as formulas inside the platform into a sheet ready to import.",
+      "skills": [
+        "process-automation",
+        "data-validation"
+      ],
+      "children": [
+        {
+          "slug": "warranty-excel-method",
+          "title": "Excel method (UNIQUE, TEXTSPLIT, WRAPCOLS)",
+          "project_type": "component",
+          "technologies": [
+            "excel"
+          ],
+          "description": "Everyday path for most (small) sites."
+        },
+        {
+          "slug": "warranty-fastapi-analyzer",
+          "title": "FastAPI/pandas CSV analyzer",
+          "project_type": "component",
+          "technologies": [
+            "python",
+            "fastapi",
+            "pandas"
+          ],
+          "description": "For the rare data-heavy sites: shows which content to migrate and which to skip."
+        },
+        {
+          "slug": "warranty-csv-formatter",
+          "title": "Vanilla JS CSV formatter",
+          "project_type": "component",
+          "technologies": [
+            "javascript"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ai-migration-skill-system",
+      "title": "AI skill system for migrations",
+      "project_type": "system",
+      "context": "nationwide",
+      "start_date": "2025",
+      "date_precision": "approx",
+      "is_current": true,
+      "description": "Reusable AI instructions (skills) that hold the platform's rules, its own CSS classes, Bootstrap layouts and pre-formatted content, so migrated pages come out responsive, accessible and native to the platform.",
+      "technologies": [
+        "html",
+        "css",
+        "bootstrap"
+      ],
+      "skills": [
+        "ai-assisted-development",
+        "accessibility-wcag",
+        "process-automation"
+      ]
+    },
+    {
+      "slug": "accessibility-training-series",
+      "title": "Accessibility training series",
+      "project_type": "system",
+      "context": "nationwide",
+      "start_date": "2024",
+      "date_precision": "approx",
+      "description": "After legal issues over inaccessible customer pages, my manager let me research WCAG. 30-60 min Teams sessions for my team and the design team over 4+ months: web standards, semantic HTML, CSS techniques, ARIA labels, accessible images and media.",
+      "skills": [
+        "accessibility-wcag",
+        "technical-training"
+      ]
+    },
+    {
+      "slug": "chrome-data-extension",
+      "title": "Chrome data-availability extension",
+      "project_type": "component",
+      "context": "nationwide",
+      "start_date": "2024",
+      "date_precision": "approx",
+      "description": "Chrome extension that shows data the platform hides, such as full state names behind two-letter codes and the platform's own CSS classes, read from its JSON data.",
+      "technologies": [
+        "javascript"
+      ]
+    },
+    {
+      "slug": "account-setup-automation",
+      "title": "Account setup automation (inherited script)",
+      "project_type": "component",
+      "context": "nationwide",
+      "start_date": "2024",
+      "date_precision": "approx",
+      "description": "Uses an inherited Playwright script to speed up initial client account setup. Not my original work.",
+      "technologies": [
+        "python",
+        "playwright"
+      ]
+    },
+    {
+      "slug": "career-graph-platform",
+      "title": "Career graph platform",
+      "project_type": "system",
+      "context": "personal",
+      "start_date": "2026",
+      "date_precision": "approx",
+      "is_current": true,
+      "description": "Career platform built on data: enter your experience once, and it ranks what matters most for a portfolio, a CV or a recruiter.",
+      "technologies": [
+        "postgresql",
+        "go",
+        "sveltekit",
+        "docker"
+      ],
+      "children": [
+        {
+          "slug": "cgp-database",
+          "title": "Phase 1: PostgreSQL schema",
+          "project_type": "milestone",
+          "status": "in progress"
+        },
+        {
+          "slug": "cgp-algorithms",
+          "title": "Phase 2: ranking algorithms",
+          "project_type": "milestone",
+          "status": "next"
+        }
+      ]
+    },
+    {
+      "slug": "react-portfolio",
+      "title": "Robinsk8a design system and portfolio",
+      "project_type": "system",
+      "context": "personal",
+      "start_date": "2026-10",
+      "date_precision": "month",
+      "is_current": true,
+      "description": "My own design system, Robinsk8a (Moonlit and Daylight themes, card-stock components, a night-forest page journey, the R8a monogram), and the React portfolio built on it, which reads every fact from this career story. Started over after a first 2026 version I didn't like.",
+      "lessons": "A system pays off when the content changes: one sync of my career data updates every page.",
+      "technologies": [
+        "react",
+        "typescript",
+        "html",
+        "css"
+      ],
+      "skills": [
+        "ui-design",
+        "accessibility-wcag",
+        "brand-identity",
+        "web-design"
+      ],
+      "children": [
+        {
+          "slug": "robinsk8a-design-system",
+          "title": "Robinsk8a design system (brand book, tokens, components)",
+          "project_type": "component"
+        }
+      ]
+    },
+    {
+      "slug": "r8a-logo",
+      "title": "R8a monogram logo",
+      "project_type": "component",
+      "context": "personal",
+      "start_date": "2026-10",
+      "date_precision": "month",
+      "description": "Monoline sigil joining R, 8 and a; oval-based construction.",
+      "skills": [
+        "brand-identity"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "slug": "warehouse-capacity",
+      "project": "warehouse-rail-crane",
+      "metric": "Storage capacity vs standard-rack warehouse",
+      "after": "+8-30%",
+      "confidence": "calculated",
+      "basis": "Capacity calculation against a standard-rack layout"
+    },
+    {
+      "slug": "feasibility-roi",
+      "project": "electric-motorcycle-feasibility",
+      "metric": "Projected return",
+      "after": "17-20%",
+      "benchmark": "~30% typically expected by serious investors",
+      "confidence": "calculated",
+      "verdict": "Feasible on paper; needed reframing to attract funding"
+    },
+    {
+      "slug": "koen-sales",
+      "project": "koen-lifestyle",
+      "metric": "Sales after ~1 year of marketing",
+      "after": "1",
+      "confidence": "self_reported"
+    },
+    {
+      "slug": "dian-time",
+      "project": "dian-validation-scraper",
+      "metric": "Client validation time",
+      "before": "3-4 full days",
+      "after": "30-40 min per run",
+      "confidence": "self_reported",
+      "basis": "Run time includes deliberate pauses so DIAN's site was never overloaded"
+    },
+    {
+      "slug": "migrations-count",
+      "project": "site-migrations",
+      "metric": "Sites migrated",
+      "after": "100+",
+      "confidence": "estimate"
+    },
+    {
+      "slug": "oshop-update-time",
+      "project": "oshop-dev-tools",
+      "metric": "Routine update time",
+      "before": "10-15 min",
+      "after": "~3 min",
+      "confidence": "estimate"
+    },
+    {
+      "slug": "oshop-senior-dependency",
+      "project": "oshop-dev-tools",
+      "metric": "Dependency on senior engineers for routine updates",
+      "after": "~40% less",
+      "confidence": "estimate",
+      "basis": "Derived from the update-time change"
+    },
+    {
+      "slug": "warranty-import-time",
+      "project": "warranty-excel-method",
+      "metric": "Import prep on the largest sites",
+      "before": "4-5 h",
+      "after": "20-40 min",
+      "confidence": "self_reported"
+    },
+    {
+      "slug": "warranty-analyzer-time",
+      "project": "warranty-fastapi-analyzer",
+      "metric": "Finding which columns have content",
+      "before": "20+ columns checked one by one, 3 s to 1 min per filter",
+      "after": "Up to 30 s for the whole export",
+      "confidence": "self_reported"
+    },
+    {
+      "slug": "a11y-reach",
+      "project": "accessibility-training-series",
+      "metric": "Attendees per session",
+      "after": "10-15",
+      "duration": "4+ months",
+      "confidence": "self_reported"
+    },
+    {
+      "slug": "portfolio-a11y-violations",
+      "project": "react-portfolio",
+      "metric": "Automated accessibility violations (WCAG 2.2 AA)",
+      "after": "0 across 9 pages × 2 themes",
+      "confidence": "measured",
+      "basis": "axe-core 4.10.2, October 2026. Text over the scene gradients can't be checked automatically and needs a manual contrast pass."
+    }
+  ],
+  "links": [
+    {
+      "from": "ucp-industrial-engineering",
+      "to": "warehouse-rail-crane",
+      "type": "produced"
+    },
+    {
+      "from": "ucp-industrial-engineering",
+      "to": "electric-motorcycle-feasibility",
+      "type": "produced"
+    },
+    {
+      "from": "electric-motorcycle-feasibility",
+      "to": "cotecnova-marketing-technician",
+      "type": "led_to",
+      "why": "Saw marketing as the natural science for a founder's mind"
+    },
+    {
+      "from": "cotecnova-marketing-technician",
+      "to": "koen-lifestyle",
+      "type": "led_to",
+      "why": "Wanted real practice alongside the studies"
+    },
+    {
+      "from": "koen-lifestyle",
+      "to": "cotecnova-internship",
+      "type": "led_to",
+      "why": "Chose to learn inside companies before the next venture"
+    },
+    {
+      "from": "cotecnova-internship",
+      "to": "cotecnova-designer",
+      "type": "led_to",
+      "why": "Hired after the internship"
+    },
+    {
+      "from": "cotecnova-designer",
+      "to": "css",
+      "type": "first_used",
+      "why": "Wanted email and WordPress templates to look and work better"
+    },
+    {
+      "from": "ucp-industrial-engineering",
+      "to": "python",
+      "type": "first_used",
+      "why": "Curiosity about artificial intelligence"
+    },
+    {
+      "from": "el-punto",
+      "to": "el-punto-layout-automation",
+      "type": "produced"
+    },
+    {
+      "from": "el-punto",
+      "to": "freelance-design",
+      "type": "led_to",
+      "why": "Left to make room to study and grow"
+    },
+    {
+      "from": "platzi-python-path",
+      "to": "dian-validation-scraper",
+      "type": "enabled"
+    },
+    {
+      "from": "platzi-data-courses",
+      "to": "dian-validation-scraper",
+      "type": "enabled",
+      "why": "Data set handling"
+    },
+    {
+      "from": "dian-validation-scraper",
+      "to": "html",
+      "type": "first_used",
+      "why": "Scraping forced me to read HTML structure"
+    },
+    {
+      "from": "dian-validation-scraper",
+      "to": "first-web-portfolio",
+      "type": "led_to",
+      "why": "HTML curiosity grew into web development"
+    },
+    {
+      "from": "first-web-portfolio",
+      "to": "nationwide",
+      "type": "preceded"
+    },
+    {
+      "from": "el-punto-layout-automation",
+      "to": "dian-validation-scraper",
+      "type": "same_pattern",
+      "why": "Repetitive work turned into a tool"
+    },
+    {
+      "from": "dian-validation-scraper",
+      "to": "warranty-fastapi-analyzer",
+      "type": "same_pattern",
+      "why": "Manual data checking replaced by a script"
+    },
+    {
+      "from": "accessibility-training-series",
+      "to": "ai-migration-skill-system",
+      "type": "same_pattern",
+      "why": "Standards captured once, reused by others"
+    },
+    {
+      "from": "nationwide",
+      "to": "career-graph-platform",
+      "type": "preceded"
+    },
+    {
+      "from": "career-graph-platform",
+      "to": "react-portfolio",
+      "type": "will_feed"
+    },
+    {
+      "from": "r8a-logo",
+      "to": "react-portfolio",
+      "type": "enabled",
+      "why": "The mark the design system and the site are built around"
+    },
+    {
+      "from": "accessibility-training-series",
+      "to": "react-portfolio",
+      "type": "same_pattern",
+      "why": "The WCAG rules I taught, applied to my own work"
+    }
+  ],
+  "technologies": [
+    {
+      "slug": "python",
+      "name": "Python",
+      "category": "language"
+    },
+    {
+      "slug": "javascript",
+      "name": "JavaScript",
+      "category": "language"
+    },
+    {
+      "slug": "typescript",
+      "name": "TypeScript",
+      "category": "language"
+    },
+    {
+      "slug": "html",
+      "name": "HTML",
+      "category": "language"
+    },
+    {
+      "slug": "css",
+      "name": "CSS",
+      "category": "language"
+    },
+    {
+      "slug": "go",
+      "name": "Go",
+      "category": "language"
+    },
+    {
+      "slug": "sveltekit",
+      "name": "SvelteKit",
+      "category": "framework"
+    },
+    {
+      "slug": "react",
+      "name": "React",
+      "category": "framework"
+    },
+    {
+      "slug": "bootstrap",
+      "name": "Bootstrap",
+      "category": "framework"
+    },
+    {
+      "slug": "fastapi",
+      "name": "FastAPI",
+      "category": "framework"
+    },
+    {
+      "slug": "flask",
+      "name": "Flask",
+      "category": "framework"
+    },
+    {
+      "slug": "beautifulsoup",
+      "name": "Beautiful Soup",
+      "category": "framework"
+    },
+    {
+      "slug": "pandas",
+      "name": "pandas",
+      "category": "framework"
+    },
+    {
+      "slug": "postgresql",
+      "name": "PostgreSQL",
+      "category": "database"
+    },
+    {
+      "slug": "docker",
+      "name": "Docker",
+      "category": "devops_cloud"
+    },
+    {
+      "slug": "playwright",
+      "name": "Playwright",
+      "category": "tool"
+    },
+    {
+      "slug": "excel",
+      "name": "Excel",
+      "category": "tool"
+    },
+    {
+      "slug": "wordpress",
+      "name": "WordPress",
+      "category": "tool"
+    },
+    {
+      "slug": "mailchimp",
+      "name": "Mailchimp",
+      "category": "tool"
+    },
+    {
+      "slug": "illustrator",
+      "name": "Adobe Illustrator",
+      "category": "tool"
+    },
+    {
+      "slug": "photoshop",
+      "name": "Adobe Photoshop",
+      "category": "tool"
+    }
+  ],
+  "skills": [
+    {
+      "slug": "process-analysis",
+      "name": "Process analysis",
+      "category": "methodology"
+    },
+    {
+      "slug": "feasibility-analysis",
+      "name": "Feasibility analysis",
+      "category": "methodology"
+    },
+    {
+      "slug": "market-research",
+      "name": "Market research",
+      "category": "methodology"
+    },
+    {
+      "slug": "marketing-strategy",
+      "name": "Marketing strategy",
+      "category": "methodology"
+    },
+    {
+      "slug": "process-automation",
+      "name": "Process automation",
+      "category": "methodology"
+    },
+    {
+      "slug": "data-validation",
+      "name": "Data validation",
+      "category": "methodology"
+    },
+    {
+      "slug": "data-analysis",
+      "name": "Data analysis",
+      "category": "methodology"
+    },
+    {
+      "slug": "web-scraping",
+      "name": "Web scraping",
+      "category": "methodology"
+    },
+    {
+      "slug": "ai-assisted-development",
+      "name": "AI-assisted development",
+      "category": "methodology"
+    },
+    {
+      "slug": "accessibility-wcag",
+      "name": "Accessibility (WCAG)",
+      "category": "design"
+    },
+    {
+      "slug": "ui-design",
+      "name": "UI design",
+      "category": "design"
+    },
+    {
+      "slug": "web-design",
+      "name": "Web design",
+      "category": "design"
+    },
+    {
+      "slug": "graphic-design",
+      "name": "Graphic design",
+      "category": "design"
+    },
+    {
+      "slug": "brand-identity",
+      "name": "Brand identity",
+      "category": "design"
+    },
+    {
+      "slug": "brand-adaptation",
+      "name": "Brand adaptation",
+      "category": "design"
+    },
+    {
+      "slug": "email-design",
+      "name": "Email design",
+      "category": "design"
+    },
+    {
+      "slug": "social-media-marketing",
+      "name": "Social media marketing",
+      "category": "methodology"
+    },
+    {
+      "slug": "media-buying",
+      "name": "Media buying",
+      "category": "methodology"
+    },
+    {
+      "slug": "leadership",
+      "name": "Leadership",
+      "category": "soft_skill"
+    },
+    {
+      "slug": "technical-training",
+      "name": "Technical training",
+      "category": "soft_skill"
+    }
+  ]
+}

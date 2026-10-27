@@ -1,0 +1,223 @@
+/* Robinsk8a — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --canvas: #0a1f26; /* Page background. Moonlit: night-forest teal. Daylight: warm paper. */
+  --surface: #112b30; /* Cards, panels, nav bar on canvas. */
+  --surface-raised: #183840; /* Popovers, menus, hovered cards, modals. */
+  --surface-sunken: #071a1c; /* Code blocks, inputs, wells, footer band. */
+  --ink: #f4ece0; /* Headings and body copy on canvas, surface, surface-raised, surface-sunken, primary-soft. */
+  --ink-muted: #c5d2cd; /* Secondary copy, captions, meta lines on all four surfaces. */
+  --ink-subtle: #a4b8b3; /* Placeholders, timestamps, mono annotations on all four surfaces (4.5:1 minimum). */
+  --primary: #3fd6bd; /* Signature teal/aquamarine. Primary button fill, active nav, node dots, selection. Pair with on-primary for text on it. */
+  --primary-strong: #5fe0c9; /* Teal as text: links, inline highlights, active tab labels on all four surfaces and primary-soft. */
+  --primary-soft: #144240; /* Teal tint: tag backgrounds, selected rows, hover wash behind primary-strong or ink text. */
+  --on-primary: #07241f; /* Text and icons on a primary fill. */
+  --accent: #ff8a3d; /* Playful orange. Use sparingly: one spark per view — a CTA highlight, the hard pop shadow, a badge, a cursor. Fill only; text on it is on-accent. */
+  --accent-strong: #ffa064; /* Orange as text: kicker labels, 'new' markers, emphasis words on all four surfaces and accent-soft. */
+  --accent-soft: #45260f; /* Orange tint behind accent-strong or ink text: callouts, 'currently building' badges. */
+  --on-accent: #2b1203; /* Text and icons on an accent fill, both themes (never white). */
+  --border: #25444a; /* Hairlines: card edges, dividers, table rules, blueprint grid lines. Decorative, not for control boundaries. */
+  --border-strong: #6f9a98; /* Input and control outlines, checkbox edges (3:1 on canvas, surface and surface-raised). */
+  --focus-ring: #ff8a3d; /* Keyboard focus: 2px solid ring with a 2px canvas-coloured gap. Orange on Moonlit, teal on Daylight; 3:1+ on every surface. */
+  --success: #7fe0a3; /* Success text and icons on all four surfaces. Always with a check icon and a word. */
+  --warning: #ffc95c; /* Warning text and icons on all four surfaces. Always with an icon and a word. */
+  --danger: #ff8095; /* Error text, invalid input borders on all four surfaces. Always with an icon and a word; never told apart from success by colour alone. */
+  --scene-dusk-0: #0a1f26; /* Top of the hero sky gradient. Scene background only; text on it is ink, ink-muted or primary-strong (never accent-strong on Daylight at this stop). */
+  --scene-dusk-1: #0e2a31; /* Middle of the hero sky gradient (60%). */
+  --scene-dusk-2: #123239; /* Horizon end of the hero sky gradient. Matches canvas on Daylight. */
+  --scene-work-0: #06151a; /* Start of the Work band (the ground of the hero). Also the fill of the front tree line in the hero so the two merge. */
+  --scene-work-1: #0a1f26; /* Middle of the Work band gradient (45%). */
+  --scene-work-2: #123540; /* End of the Work band: the sky that the next band rises into. */
+  --scene-evidence-0: #0b2329; /* Start of the Evidence band. Also the front hill silhouette fill at the foot of Work. */
+  --scene-evidence-1: #0c2733; /* Middle of the Evidence band gradient (50%). */
+  --scene-evidence-2: #1d3644; /* End of the Evidence band: the lightest night stop (ink-subtle still 6.1:1) and warm paper on Daylight. */
+  --scene-dawn-0: #0a1c21; /* Start of the closing band; also the front peak silhouette fill at the foot of Evidence. */
+  --scene-dawn-1: #0b1f22; /* End of the closing band, behind the footer contact block. */
+  --scene-hill: #0e2a33; /* Far hill / peak silhouette, drawn at 60–70% opacity behind the front silhouette. */
+  --scene-tree: #0f2b30; /* Back tree line in the hero, behind the front tree line. */
+  --star: #f4ece0; /* Star dots and the shooting star. Decorative only, never carries information. */
+  --firefly: #ffd9a8; /* Firefly dot (one warm firefly per scene uses accent instead). */
+  --orb-ring: #0a1f26; /* Contrast ring around the small preview body behind the theme toggle (canvas on Moonlit, ink on Daylight). */
+  --sun: #ffe2b8; /* The sun body of the theme toggle, both themes. Flat fill, no glow. */
+  --moon: #f4ecd8; /* The moon body of the theme toggle, both themes. Flat fill, no glow. */
+  --stock-teal: #205e58; /* Card stock teal, light end of its 160° gradient. Same in both themes: a card is a physical object. */
+  --stock-teal-deep: #1a4f4b; /* Card stock teal, deep end of the gradient. */
+  --stock-teal-ink: #f6eee2; /* Title and key text on stock-teal (min 5.0:1 on both gradient ends). */
+  --stock-teal-muted: #d3e6e0; /* Body copy on stock-teal. */
+  --stock-teal-label: #ffc9a3; /* Mono kicker on stock-teal. */
+  --stock-paper: #f4ead6; /* Card stock paper, light end of its 160° gradient. Same in both themes: a card is a physical object. */
+  --stock-paper-deep: #e4d3b3; /* Card stock paper, deep end of the gradient. */
+  --stock-paper-ink: #2a1f14; /* Title and key text on stock-paper (min 5.0:1 on both gradient ends). */
+  --stock-paper-muted: #53432f; /* Body copy on stock-paper. */
+  --stock-paper-label: #8a3b1c; /* Mono kicker on stock-paper. */
+  --stock-paper-link: #0a5f53; /* Link text on the paper stock (5.2:1 or better). */
+  --stock-clay: #6e4934; /* Card stock clay, light end of its 160° gradient. Same in both themes: a card is a physical object. */
+  --stock-clay-deep: #5c3c2a; /* Card stock clay, deep end of the gradient. */
+  --stock-clay-ink: #f8efe3; /* Title and key text on stock-clay (min 5.0:1 on both gradient ends). */
+  --stock-clay-muted: #efdccb; /* Body copy on stock-clay. */
+  --stock-clay-label: #ffd2ad; /* Mono kicker on stock-clay. */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4); /* Inputs, resting cards in light theme. */
+  --shadow-md: 0 12px 32px rgba(0,0,0,0.45); /* Popovers, menus, modals. */
+  --shadow-pop: 4px 4px 0 0 #ff8a3d; /* Hover on primary CTA and featured project card: element shifts -2px,-2px and gains this hard offset. Orange on Midnight, ink on Daylight. */
+  --shadow-card: inset 1.5px 1.5px 0 rgba(255,255,255,0.2), inset -1.5px -1.5px 0 rgba(0,0,0,0.18), 0 1px 0 rgba(0,0,0,0.2), 0 5px 8px -3px rgba(0,0,0,0.55), 0 16px 26px -10px rgba(0,0,0,0.55), 0 30px 44px -22px rgba(0,0,0,0.55); /* Resting card stock: a lit top-left edge, a darker bottom-right edge, then three soft drops that give real depth without a heavy halo. */
+  --shadow-card-lift: inset 1.5px 1.5px 0 rgba(255,255,255,0.2), inset -1.5px -1.5px 0 rgba(0,0,0,0.18), 0 1px 0 rgba(0,0,0,0.2), 0 9px 12px -4px rgba(0,0,0,0.55), 0 26px 38px -12px rgba(0,0,0,0.55), 0 46px 62px -26px rgba(0,0,0,0.55); /* Hovered card stock: lifts 5px and the drops grow. Pressed returns to shadow-card with a 1px sink. */
+}
+[data-theme="light"] {
+  --canvas: #f7f4ee;
+  --surface: #fffdf9;
+  --surface-raised: #ffffff;
+  --surface-sunken: #efe9df;
+  --ink: #0b2427;
+  --ink-muted: #3e5b5d;
+  --ink-subtle: #4f6a69;
+  --primary: #0e7f70;
+  --primary-strong: #0b6e61;
+  --primary-soft: #d6efe9;
+  --on-primary: #ffffff;
+  --accent: #ff7a29;
+  --accent-strong: #b2440c;
+  --accent-soft: #ffe3cf;
+  --on-accent: #2b1203;
+  --border: #e3dccf;
+  --border-strong: #7d8f8b;
+  --focus-ring: #0e7f70;
+  --success: #1a7041;
+  --warning: #8a5a00;
+  --danger: #c0284a;
+  --scene-dusk-0: #cfe7e4;
+  --scene-dusk-1: #e8f0e6;
+  --scene-dusk-2: #f7f4ee;
+  --scene-work-0: #dbe8de;
+  --scene-work-1: #e6efe8;
+  --scene-work-2: #eef4f2;
+  --scene-evidence-0: #e1ece4;
+  --scene-evidence-1: #edf3f1;
+  --scene-evidence-2: #f8eee0;
+  --scene-dawn-0: #f1e6d4;
+  --scene-dawn-1: #f6eee2;
+  --scene-hill: #e9e3d2;
+  --scene-tree: #c3d8ca;
+  --star: #7a8f86;
+  --firefly: #e3a85a;
+  --orb-ring: #0b2427;
+  --sun: #ffe2b8;
+  --moon: #f4ecd8;
+  --stock-teal: #205e58;
+  --stock-teal-deep: #1a4f4b;
+  --stock-teal-ink: #f6eee2;
+  --stock-teal-muted: #d3e6e0;
+  --stock-teal-label: #ffc9a3;
+  --stock-paper: #f4ead6;
+  --stock-paper-deep: #e4d3b3;
+  --stock-paper-ink: #2a1f14;
+  --stock-paper-muted: #53432f;
+  --stock-paper-label: #8a3b1c;
+  --stock-paper-link: #0a5f53;
+  --stock-clay: #6e4934;
+  --stock-clay-deep: #5c3c2a;
+  --stock-clay-ink: #f8efe3;
+  --stock-clay-muted: #efdccb;
+  --stock-clay-label: #ffd2ad;
+  --shadow-sm: 0 1px 2px rgba(11,36,39,0.08);
+  --shadow-md: 0 12px 32px rgba(11,36,39,0.12);
+  --shadow-pop: 4px 4px 0 0 #0b2427;
+  --shadow-card: inset 1.5px 1.5px 0 rgba(255,255,255,0.2), inset -1.5px -1.5px 0 rgba(0,0,0,0.18), 0 1px 0 rgba(0,0,0,0.2), 0 5px 8px -3px rgba(11,36,39,0.3), 0 16px 26px -10px rgba(11,36,39,0.3), 0 30px 44px -22px rgba(11,36,39,0.3);
+  --shadow-card-lift: inset 1.5px 1.5px 0 rgba(255,255,255,0.2), inset -1.5px -1.5px 0 rgba(0,0,0,0.18), 0 1px 0 rgba(0,0,0,0.2), 0 9px 12px -4px rgba(11,36,39,0.3), 0 26px 38px -12px rgba(11,36,39,0.3), 0 46px 62px -26px rgba(11,36,39,0.3);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gaps, tight inline spacing. */
+  --space-2: 8px; /* Gaps inside tags and small controls; blueprint dot grid unit. */
+  --space-3: 12px; /* Button vertical padding x1.0, list item gaps. */
+  --space-4: 16px; /* Mobile page gutter, card gaps, form field spacing. */
+  --space-6: 24px; /* Card padding, grid gutters; blueprint grid pitch. */
+  --space-8: 32px; /* Between blocks inside a section; desktop card padding. */
+  --space-12: 48px; /* Between sections on mobile. */
+  --space-16: 64px; /* Desktop page gutter at 1280+. */
+  --space-24: 96px; /* Between sections on desktop; hero top padding. */
+  --radius-sm: 6px; /* Inputs, tags, code blocks. */
+  --radius-md: 12px; /* Buttons, small cards. */
+  --radius-lg: 24px; /* Project cards, panels, images. */
+  --radius-pill: 999px; /* Chips, toggles, node-graph pills, avatar. */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-display-xl: 800 80px/0.95 var(--font-display); /* Hero headline only, once per page. Shrinks to display on mobile. */
+  --text-display: 700 56px/1 var(--font-display); /* Case-study titles, section openers. */
+  --text-heading-1: 700 40px/44px var(--font-display); /* Page and major section headings. */
+  --text-heading-2: 600 28px/34px var(--font-display); /* Card and subsection headings. */
+  --text-heading-3: 600 20px/28px var(--font-display); /* Small headings inside cards and lists. */
+  --text-body-lg: 400 19px/30px var(--font-sans); /* Intros, lead paragraphs. */
+  --text-body: 400 16px/26px var(--font-sans); /* Default copy. */
+  --text-small: 500 14px/20px var(--font-sans); /* Captions, meta, tag text, buttons. */
+  --text-label: 500 12px/16px var(--font-mono); /* Uppercase kickers and schema-style annotations ('// SECTION', 'node:project'). Signature detail. */
+  --text-code: 400 14px/22px var(--font-mono); /* Inline code, code blocks, data values in diagrams. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.heading-1 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.heading-2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.heading-3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
