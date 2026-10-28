@@ -29,6 +29,8 @@ interface Featured {
   teaser: string;
   /** Outcome slug shown on the card and first on the page. */
   lead: string;
+  /** Written outcome for the card instead of the lead number, when that number already appears on Home. */
+  cardOutcome?: string;
   narrative?: CaseNarrative;
 }
 
@@ -37,6 +39,7 @@ const featured: Featured[] = [
   {
     project: 'react-portfolio', tone: 'teal', icon: 'layers', lead: 'portfolio-a11y-violations',
     headline: 'A design system that proves itself on its own portfolio',
+    cardOutcome: 'Every number on the site is read from one data file, never retyped',
     short: 'Design system',
     teaser: 'Robinsk8a, my own design system (Moonlit and Daylight themes, card-stock components, a night-forest journey), built into this React site, which reads every fact from my career data.',
     narrative: designSystemNarrative,
@@ -89,6 +92,7 @@ export interface Case {
   chapter?: RawChapter;
   related: RelatedLink[];
   narrative?: CaseNarrative;
+  cardOutcome?: string;
 }
 
 export const caseRoute = (slug: string) => `/work/${slug}`;
@@ -144,6 +148,7 @@ export const cases: Case[] = featured.flatMap((f, i) => {
     chapter: chapterOf(project.slug),
     related: relatedTo(project),
     narrative: f.narrative,
+    cardOutcome: f.cardOutcome,
   }];
 });
 

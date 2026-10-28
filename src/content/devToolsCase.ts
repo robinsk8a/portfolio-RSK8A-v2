@@ -14,10 +14,10 @@ export const devToolsNarrative: CaseNarrative = {
     ],
   },
   approach: {
-    title: 'Optimize, design, build.',
+    title: 'Understand, design, build.',
     lead: 'The same three steps, pointed at my own team\'s week.',
     flow: [
-      { num: '01 · OPTIMIZE', title: 'List what keeps coming back', text: 'Collect the page changes requested every week, and how long each one takes by hand.' },
+      { num: '01 · UNDERSTAND', title: 'List what keeps coming back', text: 'Collect the page changes requested every week, and how long each one takes by hand.' },
       { num: '02 · DESIGN', title: 'One sidebar, two kinds of tools', text: 'Partner templates in one group, utilities in another, with clear visual breaks between them. Every tool ends in a copy button.' },
       { num: '03 · BUILD', title: 'Output that pastes in ready', text: 'SvelteKit forms that produce accessible HTML with the platform\'s own Bootstrap classes, plus a CSV normalizer that fixes broken characters before import.' },
     ],

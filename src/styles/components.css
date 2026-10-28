@@ -61,7 +61,7 @@ a.r8-card:hover { background: var(--surface-raised); }
 .r8-nav { position: sticky; top: 0; z-index: 20; box-sizing: border-box; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-4); background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--border); }
 .r8-nav__brand { margin-right: auto; display: inline-flex; align-items: center; gap: var(--space-3); min-height: 44px; border-radius: var(--radius-md); color: var(--primary); text-decoration: none; }
 .r8-nav__mark { width: 40px; height: 40px; flex: none; }
-.r8-nav__name { font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: var(--ink); }
+.r8-nav__name { font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -.02em; color: var(--ink); }
 .r8-nav__links { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 .r8-nav__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-md); color: var(--ink-muted); font: var(--text-small); text-decoration: none; }
 .r8-nav__link, .r8-nav__toggle { transition: background-color 160ms ease, color 160ms ease; }

@@ -1,5 +1,5 @@
 /* Everything marked [LIKE THIS] is a placeholder still to fill. `pnpm run placeholders` lists them. */
-import { getOutcome, languages, primaryPath, profile, story } from './career';
+import { languages, primaryPath, profile } from './career';
 
 /* Name, location and GitHub come from the career story; email and LinkedIn are not in it yet. */
 export const site = {
@@ -25,25 +25,26 @@ export const contact = {
     { title: 'The problems', text: 'What you need designed, built or fixed first.' },
   ],
   /* The secondary audience: one line, not a second page. */
-  other: { title: 'Not hiring, but losing hours to the same task?', text: 'Tell me where the time goes. I can help you find what to optimize, design and build first.', subject: 'A bottleneck worth fixing' },
+  other: { title: 'Not hiring, but losing hours to the same task?', text: 'Tell me where the time goes. I can help you see the full picture and decide what to design and build first.', subject: 'A bottleneck worth fixing' },
 };
 
 /*
- * About: the person behind the cases. The title and the first two paragraphs follow the approved LinkedIn About;
- * the number comes from the career story. `photo` and `quote` are optional: each appears once it is filled in.
+ * About: the person behind the cases, introduced like a character. The Story page carries the details.
+ * `photo` and `quote` are optional: each appears once it is filled in.
  */
-const sites = getOutcome('migrations-count')?.after ?? '100+';
 export const about: {
   title: string;
+  subtitle?: string;
   paragraphs: string[];
   photo?: { src: string; alt: string; width: number; height: number };
   quote?: { text: string; name: string; role: string; url?: string };
 } = {
-  title: 'I find where teams lose time and build the tools that win it back.',
+  title: 'I build for the person on the other side of the screen,',
+  subtitle: "with an engineer's mind and a designer's eye.",
+  /* A character introduction, not a summary: two or three hooks that make the reader want the Story page. Details live there. */
   paragraphs: [
-    `Since 2024 I've migrated ${sites} retail websites to a new platform, working around its limits with custom CSS and JavaScript, and taught my team accessibility (WCAG) along the way.`,
-    'My approach comes from industrial engineering: look at a process, find the bottleneck, remove it. Now I apply it to my own career data, and to this site.',
-    'Off screen I skate (the "sk8" in robinsk8a) and walk in the forest at night, which is where this site\'s night-forest look comes from.',
+    "I trained as an industrial engineer, started out designing billboards, and learned to build for the web because my sister needed help checking her clients' records. Odd route, I know. But it taught me what I still work by: the people who will use what I build are always on my mind.",
+    'Off screen: volleyball, good coffee, long walks in nature, and a habit of looking at places as if I were taking a picture.',
   ],
   photo: { src: '/robinson-ochoa.jpg', alt: `${profile.full_name}, smiling, in a black shirt in a bright office`, width: 480, height: 480 },
 };
@@ -58,6 +59,8 @@ export const cta = {
   caseStudy: 'Read the case study',
   evidence: 'See the evidence',
   story: 'Read the full story',
+  /* Lead-in before the About section's story link. */
+  storyInvite: 'Want to know more about me?',
   chapter: 'Read this chapter',
   contact: 'Get in touch',
 };
@@ -74,15 +77,14 @@ export const navItems = [
 ];
 
 /*
- * Home hero, written for hiring teams: who (role), why me (the through-line from the story), what I build, how to work with me.
- * The opening line of the story's through-line is the one thing only this portfolio can say, so it leads.
+ * Home hero, written for hiring teams. The headline is the promise (design and build, for people who are not developers);
+ * the lead is the difference (industrial engineering: see the whole process first). Time saved is the proof, shown below, not the pitch.
  */
-const throughLineOpening = story.through_line.split(/(?<=\.)\s/)[0];
 export const hero = {
   kicker: primaryPath.title,
-  before: 'I build tools that give people their ',
-  emphasis: 'time back.',
-  lead: `${throughLineOpening} Today I design and build accessible interfaces, and the automation behind them.`,
+  before: 'I design and build complete experiences for ',
+  emphasis: 'the person on the other side of the screen.',
+  lead: "I'm Robinson Ochoa. Engineering taught me to find the problem, marketing what people value, design how things connect. Now I build all of it in code: websites, tools and the systems behind them.",
   aside: '"8a" reads "ocho-a", like Ochoa. Say it out loud :)',
 };
 
@@ -97,17 +99,19 @@ export const availability = [
 ];
 
 /*
- * Proof at a glance: outcomes from the career story, so the numbers always match it.
+ * Proof at a glance: outcomes from the career story, so the numbers always match it. Each one names who it was for.
  * None of these is a case card's lead number, so Home never shows the same figure twice.
- * `text` replaces the story's metric where it needs context on its own.
+ * `big` shortens the headline figure; `text` replaces the story's metric where it needs context on its own.
  */
-export const statOutcomes: { slug: string; text?: string }[] = [
-  { slug: 'migrations-count' },
-  { slug: 'a11y-reach', text: 'Attendees per accessibility training session I ran' },
+export const statOutcomes: { slug: string; big?: string; text?: string }[] = [
+  /* The one measured number on the site, and proof of craft anyone can check here. */
+  { slug: 'portfolio-a11y-violations', big: '0', text: "automated accessibility violations (WCAG 2.2 AA) across this site's 9 pages, in both themes" },
+  { slug: 'migrations-count', text: 'retail sites shoppers use today, each one migrated by me' },
+  { slug: 'a11y-reach', text: 'teammates and designers in each accessibility session I ran' },
 ];
 
 export const steps = [
-  { num: '01 · OPTIMIZE', title: 'Find the bottleneck', text: 'Map where time and errors pile up, and measure it before touching anything.' },
-  { num: '02 · DESIGN', title: 'Shape the solution', text: 'Decide what the tool should do and who it is for, with the smallest flow that works.' },
-  { num: '03 · BUILD', title: 'Ship the interface', text: 'Accessible front end, automation and the glue behind it, handed to people who are not developers.' },
+  { num: '01 · UNDERSTAND', title: 'See the full picture', text: "Find what people really need, including what they haven't put into words yet." },
+  { num: '02 · DESIGN', title: 'Make it obvious', text: 'Give it a shape people understand at first sight: clear groups, the next step always in view, nothing they have to learn twice.' },
+  { num: '03 · BUILD', title: 'Make it last', text: 'Accessible, reliable and easy to change, so it keeps working for everyone who uses it, not just the first person.' },
 ];

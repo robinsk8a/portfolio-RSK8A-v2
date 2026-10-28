@@ -7,9 +7,9 @@ import { getOutcome, outcomeValue } from '../content/career';
 import { evidence } from '../content/evidence';
 import { chapters, formatPeriod } from '../content/story';
 
-const stats = statOutcomes.flatMap(({ slug, text }) => {
+const stats = statOutcomes.flatMap(({ slug, big, text }) => {
   const o = getOutcome(slug);
-  return o ? [{ o, text: `${text ?? o.metric}${o.duration ? `, over ${o.duration}` : ''}` }] : [];
+  return o ? [{ o, big: big ?? outcomeValue(o), text: `${text ?? o.metric}${o.duration ? `, over ${o.duration}` : ''}` }] : [];
 });
 
 export default function Home() {
@@ -34,9 +34,9 @@ export default function Home() {
         <div className="wrap stack stack--lg">
           <p className="label muted">{`// Proof at a glance`}</p>
           <ul className="row row--stretch" role="list">
-            {stats.map(({ o, text }) => (
+            {stats.map(({ o, big, text }) => (
               <li className="stat" key={o.slug}>
-                <p className="stat__big">{outcomeValue(o)}</p>
+                <p className="stat__big">{big}</p>
                 <p className="body stat__text">{text}</p>
                 <ConfidenceBadge confidence={o.confidence} />
               </li>
@@ -45,7 +45,7 @@ export default function Home() {
         </div>
 
         <div className="wrap stack stack--lg">
-          <SectionLabel label="How I work" title="Optimize the system, design the solution, build the interface.">Three steps, the same in every project.</SectionLabel>
+          <SectionLabel label="How I work" title="See the full picture. Make it obvious. Make it last.">Three steps, the same in every project.</SectionLabel>
           <div className="row row--stretch row--wide">
             {steps.map((s) => (
               <div className="step" key={s.num}>

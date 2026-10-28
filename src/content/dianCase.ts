@@ -16,10 +16,10 @@ export const dianNarrative: CaseNarrative = {
     callout: { kicker: 'WHY IT TOOK DAYS', title: 'One ID, one search, one comparison', text: 'Every client on the list meant a separate search on DIAN\'s site and a name checked by eye, so the work grew with every new client.' },
   },
   approach: {
-    title: 'Optimize, design, build.',
+    title: 'Understand, design, build.',
     lead: 'The same three steps, on my first tool with a real user.',
     flow: [
-      { num: '01 · OPTIMIZE', title: 'Find where the days go', text: 'Time one full check of a client list: the days went to lookups and comparisons.' },
+      { num: '01 · UNDERSTAND', title: 'Find where the days go', text: 'Time one full check of a client list: the days went to lookups and comparisons.' },
       { num: '02 · DESIGN', title: 'Upload a list, download the answer', text: 'A small web app behind a login: upload the client spreadsheet, get it back with the official names and every difference marked.' },
       { num: '03 · BUILD', title: 'Automation that stays polite', text: 'Playwright fills DIAN\'s lookup form for each ID, pandas builds the result and Flask serves it. A pause between lookups keeps the load on DIAN\'s site low.' },
     ],

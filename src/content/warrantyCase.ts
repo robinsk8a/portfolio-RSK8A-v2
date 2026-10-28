@@ -24,10 +24,10 @@ export const warrantyNarrative: CaseNarrative = {
     callout: { kicker: 'WHY IT GROWS FAST', title: '5 years × 12 ranges × 5 variations', text: 'Upper bound for one site: 300 entries. Most sites are smaller, but the shape of the work is always the same.' },
   },
   approach: {
-    title: 'Optimize, design, build.',
+    title: 'Understand, design, build.',
     lead: 'The same three steps I use everywhere.',
     flow: [
-      { num: '01 · OPTIMIZE', title: 'Measure the manual work', text: 'Time a full import, count ranges and variations per site, and find where mistakes creep in.' },
+      { num: '01 · UNDERSTAND', title: 'Measure the manual work', text: 'Time a full import, count ranges and variations per site, and find where mistakes creep in.' },
       { num: '02 · DESIGN', title: 'Shape one sheet', text: 'One table per price band, with each warranty year side by side, in the order the platform expects, so nothing is decided at entry time.' },
       { num: '03 · BUILD', title: 'Make it checkable', text: 'Organize the exported ranges in an Excel sheet a teammate can review before importing. Most sites are small, so this simple path is the everyday one.' },
     ],

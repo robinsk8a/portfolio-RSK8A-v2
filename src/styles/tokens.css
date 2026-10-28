@@ -137,10 +137,10 @@
   --radius-md: 12px; /* Buttons, small cards. */
   --radius-lg: 24px; /* Project cards, panels, images. */
   --radius-pill: 999px; /* Chips, toggles, node-graph pills, avatar. */
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Mukta", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --text-display-xl: 800 80px/0.95 var(--font-display); /* Hero headline only, once per page. Shrinks to display on mobile. */
+  --text-display-xl: 600 80px/0.95 var(--font-display); /* Hero headline only, once per page. Shrinks to display on mobile. */
   --text-display: 700 56px/1 var(--font-display); /* Case-study titles, section openers. */
   --text-heading-1: 700 40px/44px var(--font-display); /* Page and major section headings. */
   --text-heading-2: 600 28px/34px var(--font-display); /* Card and subsection headings. */

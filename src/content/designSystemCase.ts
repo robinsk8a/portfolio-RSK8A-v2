@@ -15,10 +15,10 @@ export const designSystemNarrative: CaseNarrative = {
     callout: { kicker: 'THE BRIEF', title: 'Professional first, playful second', text: 'From the brand book: clear over clever, one spark per view, and every claim tied to the work that proves it.' },
   },
   approach: {
-    title: 'Optimize, design, build.',
+    title: 'Understand, design, build.',
     lead: 'The same three steps, with myself as the client.',
     flow: [
-      { num: '01 · OPTIMIZE', title: 'Start from what went wrong', text: 'Why the first version stalled (repetition, no shared rules), and what a hiring team needs to find in five seconds.' },
+      { num: '01 · UNDERSTAND', title: 'Start from what went wrong', text: 'Why the first version stalled (repetition, no shared rules), and what a hiring team needs to find in five seconds.' },
       { num: '02 · DESIGN', title: 'A brand book before any page', text: 'Voice, two themes with a contrast target for every text pair, tokens, card-stock components, motion rules and the R8a monogram.' },
       { num: '03 · BUILD', title: 'One source for every fact', text: 'React and TypeScript on the system\'s tokens. Every outcome, date and project is read from my career data, and every page is checked for keyboard use, reduced motion and high contrast.' },
     ],

@@ -1,6 +1,6 @@
 /*
  * The shape of a case write-up. Every case tells the same story in the same order:
- * outcome, problem, approach (optimize, design, build), then what I learned.
+ * outcome, problem, approach (understand, design, build), then what I learned.
  * Facts stay in the career story; a write-up holds only the telling. Its lesson text is the story's `lessons`.
  * Numbers are not repeated here: the outcome section shows them, from the story.
  */

@@ -16,7 +16,7 @@ export function CaseCards({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h3' 
             titleAs={headingLevel}
             description={c.teaser}
             tags={c.technologies}
-            outcome={c.lead ? `${c.lead.metric}: ${outcomeValue(c.lead)}` : undefined}
+            outcome={c.cardOutcome ?? (c.lead ? `${c.lead.metric}: ${outcomeValue(c.lead)}` : undefined)}
             badge={icons[c.icon]}
             to={c.to}
           />
