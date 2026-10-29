@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Button, CardStock, CasePager, CaseSwitcher, ConfidenceBadge, GraphNode, Scene, SectionLabel, Tag } from '../components';
+import { Button, CardStock, CasePager, CaseSwitcher, ConfidenceBadge, GraphNode, Scene, SectionLabel, SkillSample, Tag } from '../components';
 import { Layout } from '../components/Layout';
 import { Footer } from '../components/Footer';
 import NotFound from './NotFound';
@@ -34,6 +34,8 @@ export default function CaseStudy() {
           <dl className="meta">
             <div className="meta__item"><dt className="label muted">Project</dt><dd className="body">{c.name}</dd></div>
             <div className="meta__item"><dt className="label muted">Context</dt><dd className="body">{c.role ? `${c.place} · ${c.role}` : c.place}</dd></div>
+            {c.narrative?.meta?.role ? <div className="meta__item"><dt className="label muted">My role</dt><dd className="body">{c.narrative.meta.role}</dd></div> : null}
+            {c.narrative?.meta?.usedBy ? <div className="meta__item"><dt className="label muted">Who uses it</dt><dd className="body">{c.narrative.meta.usedBy}</dd></div> : null}
             {c.timeframe ? <div className="meta__item"><dt className="label muted">Timeframe</dt><dd className="body">{c.timeframe}</dd></div> : null}
             {c.status ? <div className="meta__item"><dt className="label muted">Status</dt><dd className="body">{c.status}</dd></div> : null}
           </dl>
@@ -50,6 +52,12 @@ export default function CaseStudy() {
           <div className="wrap stack prose">
             <SectionLabel label="What I learned" title={c.narrative?.learnedTitle} />
             <p className="body muted-text">{c.project.lessons}</p>
+            {c.narrative?.change ? (
+              <>
+                <h3 className="heading-3">What I'd change</h3>
+                <p className="body muted-text">{c.narrative.change}</p>
+              </>
+            ) : null}
           </div>
         ) : null}
         <StoryContext c={c} />
@@ -140,8 +148,8 @@ function Narrative({ c, n }: { c: Case; n: CaseNarrative }) {
   return (
     <Scene tone="work" silhouette="hills" blend="evidence" stars={28} seed={424242} mist className="band" label="Outcome, problem and approach">
       <div className="wrap stack stack--lg">
-        <SectionLabel label="Outcome" title={c.lead ? outcomeValue(c.lead) : 'What changed'}>
-          {[metric, n.outcomeLead].filter(Boolean).join('. ') || undefined}
+        <SectionLabel label="Outcome" title={n.outcomeTitle ?? (c.lead ? outcomeValue(c.lead) : 'What changed')}>
+          {(n.outcomeTitle ? n.outcomeLead : [metric, n.outcomeLead].filter(Boolean).join('. ')) || undefined}
         </SectionLabel>
         <LeadTrust c={c} />
         {n.bars ? (
@@ -178,11 +186,38 @@ function Narrative({ c, n }: { c: Case; n: CaseNarrative }) {
               <p className="label step__num">{f.num}</p>
               <h3 className="heading-3">{f.title}</h3>
               <p className="body muted-text">{f.text}</p>
+              {f.points ? (
+                <ul className="points" role="list">
+                  {f.points.map((pt) => <li key={pt.title} className="body muted-text"><strong className="points__title">{pt.title}</strong>{` ${pt.text}`}</li>)}
+                </ul>
+              ) : null}
             </li>
           ))}
         </ol>
         {n.sheet ? <SampleSheet sheet={n.sheet} /> : null}
+        {n.artifact === 'skill-system' ? <SkillSample /> : null}
       </div>
+
+      {n.figures?.length ? (
+        <div className="wrap figures">
+          {n.figures.map((f) => (
+            <figure key={f.src} className="figure">
+              <a className="figure__link" href={f.src} target="_blank" rel="noreferrer">
+                <img src={f.src} alt={f.alt} width={f.width} height={f.height} loading="lazy" decoding="async" />
+                <span className="sr-only"> (opens full size in a new tab)</span>
+              </a>
+              <figcaption className="small muted-text">{f.caption} Select the image to see it full size.</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : null}
+
+      {n.turn ? (
+        <div className="wrap stack prose">
+          <SectionLabel label="What happened next" title={n.turn.title} />
+          {n.turn.paragraphs.map((p) => <p className="body-lg muted-text" key={p}>{p}</p>)}
+        </div>
+      ) : null}
 
       <Skills c={c} />
     </Scene>

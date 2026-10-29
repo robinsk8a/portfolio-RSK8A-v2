@@ -12,9 +12,9 @@ import {
 } from './career';
 import type { CaseNarrative } from './narrative';
 import { devToolsNarrative } from './devToolsCase';
+import { skillSystemNarrative } from './skillSystemCase';
 import { dianNarrative } from './dianCase';
 import { designSystemNarrative } from './designSystemCase';
-import { warrantyNarrative } from './warrantyCase';
 import type { StockTone } from '../types';
 
 type Icon = 'sheet' | 'filter' | 'tools' | 'shield' | 'layers';
@@ -34,8 +34,23 @@ interface Featured {
   narrative?: CaseNarrative;
 }
 
-/* Order is the reading order: the design-side case leads, since the site is positioned for design engineer roles. */
+/* Order is the reading order, from interface craft to the most human story (Portfolio Story Journey doc). The teammate case leads. */
 const featured: Featured[] = [
+  {
+    project: 'oshop-dev-tools', tone: 'clay', icon: 'tools', lead: 'oshop-update-time',
+    headline: 'The side project my whole team now works in',
+    short: 'Team tools',
+    teaser: 'My team edited long template files by hand, where one typo was easy to miss. I built a tool anyone in the organization can use: fill in a form, see it live, copy accessible HTML that pastes straight in.',
+    narrative: devToolsNarrative,
+  },
+  {
+    project: 'ai-migration-skill-system', tone: 'paper', icon: 'filter', lead: 'skill-corrections',
+    headline: 'Teaching an AI the rules of an unfinished platform',
+    short: 'AI skill system',
+    teaser: "Old retail pages break on the new platform, and an AI left alone improvises. I wrote the platform's rules into skills it follows (structure, brand, accessible images, exact-match links), so every migrated block comes out consistent.",
+    cardOutcome: 'Fewer corrections per block, links never guessed (self-reported)',
+    narrative: skillSystemNarrative,
+  },
   {
     project: 'react-portfolio', tone: 'teal', icon: 'layers', lead: 'portfolio-a11y-violations',
     headline: 'A design system that proves itself on its own portfolio',
@@ -45,21 +60,7 @@ const featured: Featured[] = [
     narrative: designSystemNarrative,
   },
   {
-    project: 'warranty-workflow', tone: 'paper', icon: 'sheet', lead: 'warranty-import-time',
-    headline: 'Warranty imports, from half a day to half an hour',
-    short: 'Warranty imports',
-    teaser: 'Up to 300 warranty prices per site were typed by hand. I turned the export into a sheet a teammate can check before importing, plus a small Python app for the heaviest sites.',
-    narrative: warrantyNarrative,
-  },
-  {
-    project: 'oshop-dev-tools', tone: 'clay', icon: 'tools', lead: 'oshop-update-time',
-    headline: 'Page updates without waiting for an engineer',
-    short: 'Self-serve page tools',
-    teaser: 'A SvelteKit toolbox that lets non-developers on my team build partner promotions, review sections, galleries and videos themselves, as accessible HTML that pastes straight in.',
-    narrative: devToolsNarrative,
-  },
-  {
-    project: 'dian-validation-scraper', tone: 'teal', icon: 'shield', lead: 'dian-time',
+    project: 'dian-validation-scraper', tone: 'clay', icon: 'shield', lead: 'dian-time',
     headline: 'Three days of tax-ID checks, done in under an hour',
     short: 'Tax-ID checks',
     teaser: "Built for my sister's accounting work: it checks each client ID against Colombia's tax authority (DIAN) and flags names that don't match. Retired when DIAN added a bot check, rather than bypass it.",

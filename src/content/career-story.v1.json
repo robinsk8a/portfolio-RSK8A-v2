@@ -543,8 +543,8 @@
       "start_date": "2024",
       "date_precision": "approx",
       "is_current": true,
-      "description": "SvelteKit platform that lets non-developers produce accessible, platform-ready page content without waiting for an engineer: three partner templates (one used on many sites), a review showcase generator, gallery and video embed generators, nav coloring, fixes for service and highlight sections, and a CSV normalizer.",
-      "lessons": "Output that uses the platform's own Bootstrap classes pastes in ready to go, and that is what made people trust it.",
+      "description": "SvelteKit tool anyone in the organization can use to build platform-ready page content from a form with a live preview, instead of find-and-replace in long template files: three partner templates (one used on many sites), a review showcase generator, gallery and video embed generators, nav coloring, fixes for service and highlight sections, and a CSV normalizer. Built on my own initiative; shared in the team chat, then adopted by the team and used across the organization.",
+      "lessons": "When the output uses the platform's own classes and works the first time, people stop double-checking it and start relying on it.",
       "technologies": [
         "sveltekit",
         "javascript",
@@ -638,20 +638,23 @@
       "title": "AI skill system for migrations",
       "project_type": "system",
       "context": "nationwide",
-      "start_date": "2025",
+      "start_date": "2026-01",
       "date_precision": "approx",
       "is_current": true,
-      "description": "Reusable AI instructions (skills) that hold the platform's rules, its own CSS classes, Bootstrap layouts and pre-formatted content, so migrated pages come out responsive, accessible and native to the platform.",
+      "description": "AI skill system for site migrations: four skills (Bootstrap 5 migration with accessibility rules, brand layer, exact-match link migration, image updater) and two always-on rules, with reference data reshaped for the AI to read. Custom blocks use the platform's own color and font classes so they follow each retailer's brand. Written for Gemini in Antigravity; also runs in GitHub Copilot's agent in VS Code.",
       "technologies": [
         "html",
         "css",
-        "bootstrap"
+        "bootstrap",
+        "gemini",
+        "github-copilot"
       ],
       "skills": [
         "ai-assisted-development",
         "accessibility-wcag",
         "process-automation"
-      ]
+      ],
+      "lessons": "A general-purpose AI brings general-purpose mistakes. Clear rules give it direction and boundaries, and when something drifts, I refine a rule instead of fixing the output by hand. It's what developers have always done with frameworks: build a system on top of powerful infrastructure. Same principle, different tool."
     },
     {
       "slug": "accessibility-training-series",
@@ -814,14 +817,6 @@
       "confidence": "estimate"
     },
     {
-      "slug": "oshop-senior-dependency",
-      "project": "oshop-dev-tools",
-      "metric": "Dependency on senior engineers for routine updates",
-      "after": "~40% less",
-      "confidence": "estimate",
-      "basis": "Derived from the update-time change"
-    },
-    {
       "slug": "warranty-import-time",
       "project": "warranty-excel-method",
       "metric": "Import prep on the largest sites",
@@ -852,6 +847,14 @@
       "after": "0 across 9 pages × 2 themes",
       "confidence": "measured",
       "basis": "axe-core 4.10.2, October 2026. Text over the scene gradients can't be checked automatically and needs a manual contrast pass."
+    },
+    {
+      "slug": "skill-corrections",
+      "project": "ai-migration-skill-system",
+      "metric": "Corrections per migrated block",
+      "after": "Fewer",
+      "confidence": "self_reported",
+      "basis": "Colors match the site on paste, no layout bugs from old floats, image paths already updated, retailer copy untouched."
     }
   ],
   "links": [
@@ -1085,6 +1088,16 @@
     {
       "slug": "photoshop",
       "name": "Adobe Photoshop",
+      "category": "tool"
+    },
+    {
+      "slug": "gemini",
+      "name": "Gemini (Antigravity)",
+      "category": "tool"
+    },
+    {
+      "slug": "github-copilot",
+      "name": "GitHub Copilot",
       "category": "tool"
     }
   ],

@@ -4,7 +4,7 @@
  * Facts stay in the career story; a write-up holds only the telling. Its lesson text is the story's `lessons`.
  * Numbers are not repeated here: the outcome section shows them, from the story.
  */
-export interface Step { num: string; title: string; text: string }
+export interface Step { num: string; title: string; text: string; /** Named decisions inside a step, shown as a list. */ points?: { title: string; text: string }[] }
 
 export interface CaseNarrative {
   /** Replaces the card teaser at the top of the case page. */
@@ -21,4 +21,16 @@ export interface CaseNarrative {
   heavy?: { title: string; paragraphs: string[]; sample: { tag: string; text: string }[]; math: string };
   /** Heading of the "What I learned" section. */
   learnedTitle?: string;
+  /** Extra facts for the page head. */
+  meta?: { role?: string; usedBy?: string };
+  /** Screenshots of the real tool. Sensitive values blurred before they are added. */
+  figures?: { src: string; alt: string; caption: string; width: number; height: number }[];
+  /** The story's turn: what happened after it shipped. */
+  turn?: { title: string; paragraphs: string[] };
+  /** Honest reflection, shown after the lesson. */
+  change?: string;
+  /** Replaces the lead number as the Outcome title, when the outcome is not a number. */
+  outcomeTitle?: string;
+  /** A live, interactive sample shown after the approach. */
+  artifact?: 'skill-system';
 }

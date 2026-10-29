@@ -19,7 +19,7 @@ export default function App() {
         <Route path="/evidence" element={<Evidence />} />
         <Route path="/contact" element={<Contact />} />
         {/* Old URLs, kept so shared links still land on the right page. */}
-        <Route path="/case-study/warranty" element={<Navigate to="/work/warranty-workflow" replace />} />
+        <Route path="/case-study/warranty" element={<Navigate to="/evidence?project=warranty-workflow" replace />} />
         <Route path="/case-study/*" element={<Navigate to="/work" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
