@@ -53,10 +53,10 @@ const featured: Featured[] = [
   },
   {
     project: 'react-portfolio', tone: 'teal', icon: 'layers', lead: 'portfolio-a11y-violations',
-    headline: 'A design system that proves itself on its own portfolio',
+    headline: 'A portfolio that has to prove itself',
     cardOutcome: 'Every number on the site is read from one data file, never retyped',
-    short: 'Design system',
-    teaser: 'Robinsk8a, my own design system (Moonlit and Daylight themes, card-stock components, a night-forest journey), built into this React site, which reads every fact from my career data.',
+    short: 'This site',
+    teaser: 'The site you are on: a design system built before any page, two themes from one set of tokens, and every fact read from one data file. Checked in both themes, down to the pixel.',
     narrative: designSystemNarrative,
   },
   {

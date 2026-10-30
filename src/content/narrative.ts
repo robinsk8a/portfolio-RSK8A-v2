@@ -31,6 +31,9 @@ export interface CaseNarrative {
   change?: string;
   /** Replaces the lead number as the Outcome title, when the outcome is not a number. */
   outcomeTitle?: string;
-  /** A live, interactive sample shown after the approach. */
-  artifact?: 'skill-system';
+  /** A short silent loop shown after the approach, with stills for visitors who prefer reduced motion. */
+  video?: {
+    src: string; webm?: string; poster: string; width: number; height: number; label: string; caption: string;
+    stills: { src: string; alt: string }[];
+  };
 }

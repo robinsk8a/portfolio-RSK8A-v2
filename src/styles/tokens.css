@@ -43,7 +43,7 @@
   --stock-teal-deep: #1a4f4b; /* Card stock teal, deep end of the gradient. */
   --stock-teal-ink: #f6eee2; /* Title and key text on stock-teal (min 5.0:1 on both gradient ends). */
   --stock-teal-muted: #d3e6e0; /* Body copy on stock-teal. */
-  --stock-teal-label: #ffc9a3; /* Mono kicker on stock-teal. */
+  --stock-teal-label: #ffd4b3; /* Mono kicker on stock-teal: 5.46:1 on the flat light end, 4.78:1 measured on the grain texture. */
   --stock-paper: #f4ead6; /* Card stock paper, light end of its 160° gradient. Same in both themes: a card is a physical object. */
   --stock-paper-deep: #e4d3b3; /* Card stock paper, deep end of the gradient. */
   --stock-paper-ink: #2a1f14; /* Title and key text on stock-paper (min 5.0:1 on both gradient ends). */
@@ -105,7 +105,7 @@
   --stock-teal-deep: #1a4f4b;
   --stock-teal-ink: #f6eee2;
   --stock-teal-muted: #d3e6e0;
-  --stock-teal-label: #ffc9a3;
+  --stock-teal-label: #ffd4b3;
   --stock-paper: #f4ead6;
   --stock-paper-deep: #e4d3b3;
   --stock-paper-ink: #2a1f14;

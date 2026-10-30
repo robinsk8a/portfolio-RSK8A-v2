@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Button, CardStock, CasePager, CaseSwitcher, ConfidenceBadge, GraphNode, Scene, SectionLabel, SkillSample, Tag } from '../components';
+import { Button, CardStock, CasePager, CaseSwitcher, ConfidenceBadge, GraphNode, Scene, SectionLabel, Tag } from '../components';
 import { Layout } from '../components/Layout';
 import { Footer } from '../components/Footer';
 import NotFound from './NotFound';
@@ -124,10 +124,12 @@ function Parts({ c }: { c: Case }) {
   const parts = c.project.children ?? [];
   if (!parts.length) return null;
   return (
-    <CardStock tone={c.tone} className="callout" kicker="WHAT'S INSIDE" title={`${parts.length} tools`}>
-      <ul className="sample">
-        {parts.map((p) => <li key={p.slug}><span className="small">{p.title}</span></li>)}
-      </ul>
+    <CardStock tone={c.tone} className="callout" kicker="WHAT'S INSIDE" title={(parts.length === 1 && parts[0]?.title) || `${parts.length} tools`}>
+      {parts.length > 1 ? (
+        <ul className="sample">
+          {parts.map((p) => <li key={p.slug}><span className="small">{p.title}</span></li>)}
+        </ul>
+      ) : null}
     </CardStock>
   );
 }
@@ -195,8 +197,9 @@ function Narrative({ c, n }: { c: Case; n: CaseNarrative }) {
           ))}
         </ol>
         {n.sheet ? <SampleSheet sheet={n.sheet} /> : null}
-        {n.artifact === 'skill-system' ? <SkillSample /> : null}
       </div>
+
+      {n.video ? <CaseVideo video={n.video} /> : null}
 
       {n.figures?.length ? (
         <div className="wrap figures">
@@ -221,6 +224,26 @@ function Narrative({ c, n }: { c: Case; n: CaseNarrative }) {
 
       <Skills c={c} />
     </Scene>
+  );
+}
+
+/** A short silent loop with a pause control (controls). It plays only when the visitor has not asked for reduced motion; then the two stills show instead. */
+function CaseVideo({ video }: { video: NonNullable<CaseNarrative['video']> }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.play().catch(() => {});
+  }, []);
+  return (
+    <figure className="wrap figure case-video">
+      <video ref={ref} className="case-video__media" poster={video.poster} width={video.width} height={video.height} aria-label={video.label} muted loop playsInline controls preload="metadata">
+        {video.webm ? <source src={video.webm} type="video/webm" /> : null}
+        <source src={video.src} type="video/mp4" />
+      </video>
+      <div className="case-video__stills">
+        {video.stills.map((s) => <img key={s.src} src={s.src} alt={s.alt} width={video.width} height={video.height} loading="lazy" decoding="async" />)}
+      </div>
+      <figcaption className="small muted-text">{video.caption}</figcaption>
+    </figure>
   );
 }
 

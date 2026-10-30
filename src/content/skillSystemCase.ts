@@ -1,6 +1,6 @@
 /*
  * Write-up for case 02, the shopper (Portfolio Story Journey doc, approved 2026-10-29).
- * Facts come from the career story and the real skill files; the live sample is samples/skillSystemSample.ts.
+ * Facts come from the career story and the real skill files. The before/after video and stills live in public/cases/.
  */
 import type { CaseNarrative } from './narrative';
 
@@ -15,7 +15,7 @@ export const skillSystemNarrative: CaseNarrative = {
   problem: {
     title: 'A page that breaks the moment it moves.',
     paragraphs: [
-      'The retailers we migrate run on old Bootstrap 2, 3 and 4 markup. The new platform runs Bootstrap 5 with its own brand classes, a new link structure and a CDN for images. Move an old block across as it is and it breaks: images spill past a phone screen, buttons lose their styling, links point nowhere.',
+      'The retailers we migrate run on old Bootstrap 2, 3 and 4 markup. The new platform runs Bootstrap 5 with its own brand classes, a new link structure and a CDN for images. Move an old block across as it is and it breaks: images vanish, rows snag and jump, buttons lose their styling, links point nowhere.',
       "Each block has to be rebuilt to the platform's rules, and there are many: class names, heading styles, button pairs, more than 130 link mappings, image paths per site. An AI can rewrite markup fast, but on its own it improvises. Autocomplete invented names and text nobody asked for, and once it wrote extra copy into a retailer's section that I had to roll back.",
     ],
     callout: { kicker: 'WHAT THE AI DID NOT KNOW', title: '130+ links, 4 jobs, 1 brand', text: "The platform's link index, its class names, its heading and button rules, and where each site keeps its images." },
@@ -39,7 +39,15 @@ export const skillSystemNarrative: CaseNarrative = {
       { num: '03 · BUILD', title: 'Four skills, two rules, one report', text: "Bootstrap migration, brand layer, link migration and image updater, plus two always-on rules for headings and per-site variables. Each run ends with a short report: what was updated, what was skipped and why. The rules aren't tied to one tool: I wrote them for Gemini in Antigravity, and GitHub Copilot's agent in VS Code follows them just as well." },
     ],
   },
-  artifact: 'skill-system',
+  video: {
+    src: '/cases/home-transformation.mp4', webm: '/cases/home-transformation.webm', poster: '/cases/home-before.webp', width: 1200, height: 984,
+    label: 'A retailer home section wiping from its legacy version to the version after the skills',
+    caption: 'Sample retailer home section, before and after the skills: legacy Bootstrap 3 markup moved as-is (broken hero image, duplicate text, oversized icons and logos, unstyled buttons), then the same content with platform classes, CDN images and the brand. The retailer and its brands are invented.',
+    stills: [
+      { src: '/cases/home-before.webp', alt: 'Before: a broken hero image, both the desktop and mobile phone lines showing, unstyled buttons, three oversized icons overlapping and brand logos stacked at full size.' },
+      { src: '/cases/home-after.webp', alt: 'After: a hero with a living room illustration, a headline and two branded buttons, three aligned promotion cards with small icons, and a row of four brand logos.' },
+    ],
+  },
   turn: {
     title: 'Rules written once, for machines and people.',
     paragraphs: [
