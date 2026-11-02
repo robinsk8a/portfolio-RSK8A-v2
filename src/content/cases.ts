@@ -60,10 +60,10 @@ const featured: Featured[] = [
     narrative: designSystemNarrative,
   },
   {
-    project: 'dian-validation-scraper', tone: 'clay', icon: 'shield', lead: 'dian-time',
-    headline: 'Three days of tax-ID checks, done in under an hour',
+    project: 'client-id-validation', tone: 'clay', icon: 'shield', lead: 'dian-time',
+    headline: "A tool my sister could trust with her clients' data",
     short: 'Tax-ID checks',
-    teaser: "Built for my sister's accounting work: it checks each client ID against Colombia's tax authority (DIAN) and flags names that don't match. Retired when DIAN added a bot check, rather than bypass it.",
+    teaser: "My sister needed every client checked against Colombia's tax authority, without trusting strangers' code with private data. I built the tool, ran every list myself, and retired it rather than bypass a bot check.",
     narrative: dianNarrative,
   },
 ];

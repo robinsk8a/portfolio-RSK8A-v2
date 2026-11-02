@@ -71,7 +71,7 @@
         "oshop-dev-tools",
         "warranty-workflow",
         "ai-migration-skill-system",
-        "dian-validation-scraper",
+        "client-id-validation",
         "el-punto-layout-automation"
       ]
     },
@@ -168,14 +168,14 @@
           "start": "2021-07",
           "end": "2024-03"
         },
-        "hook": "A scraper for my sister taught me HTML.",
-        "summary": "Freelance social media design; Platzi Python and data courses; a DIAN validation scraper that replaced 3-4 days of manual checks; my first web portfolio.",
+        "hook": "A tool for my sister taught me HTML.",
+        "summary": "Freelance social media design; Platzi Python and data courses; a DIAN validation tool that replaced 3-4 days of manual checks; my first web portfolio.",
         "entities": [
           "freelance-design",
           "fathers-day-2022-campaign",
           "platzi-python-path",
           "platzi-data-courses",
-          "dian-validation-scraper",
+          "client-id-validation",
           "first-web-portfolio"
         ]
       },
@@ -477,15 +477,15 @@
       ]
     },
     {
-      "slug": "dian-validation-scraper",
-      "title": "DIAN client data validation scraper",
+      "slug": "client-id-validation",
+      "title": "DIAN client data validation tool",
       "project_type": "system",
       "context": "personal",
       "start_date": "2022-06",
       "date_precision": "approx",
       "status": "retired",
-      "description": "Built for my sister's accounting work. Looks up each client ID on the site of Colombia's tax authority (DIAN), fetches the official name, and returns the client list with every name that differs marked (old → official). I built my own rather than run unknown scripts on private data, and retired it when DIAN added a bot check rather than bypass it.",
-      "lessons": "Ethics are part of the design: I wouldn't run unknown scripts on private data, and I retired the tool rather than bypass DIAN's bot check. Scraping also taught me to read a page's structure, and that curiosity pulled me into web development.",
+      "description": "Built for my sister's accounting work. Looks up each client ID on the site of Colombia's tax authority (DIAN) and returns her client list with its four columns mirrored beside the originals, filled with DIAN's official data and colored green where they match and red where they don't. I did the job by hand first, then ran every list myself. I built my own rather than run unknown scripts on private data, and retired it when DIAN added a bot check rather than bypass it.",
+      "lessons": "Trust comes from small decisions: I wouldn't run unknown code on private data, and I retired the tool rather than bypass DIAN's bot check.",
       "technologies": [
         "python",
         "pandas",
@@ -494,7 +494,7 @@
         "flask"
       ],
       "skills": [
-        "web-scraping",
+        "web-automation",
         "data-validation",
         "process-automation"
       ]
@@ -794,7 +794,7 @@
     },
     {
       "slug": "dian-time",
-      "project": "dian-validation-scraper",
+      "project": "client-id-validation",
       "metric": "Client validation time",
       "before": "3-4 full days",
       "after": "30-40 min per run",
@@ -917,23 +917,23 @@
     },
     {
       "from": "platzi-python-path",
-      "to": "dian-validation-scraper",
+      "to": "client-id-validation",
       "type": "enabled"
     },
     {
       "from": "platzi-data-courses",
-      "to": "dian-validation-scraper",
+      "to": "client-id-validation",
       "type": "enabled",
       "why": "Data set handling"
     },
     {
-      "from": "dian-validation-scraper",
+      "from": "client-id-validation",
       "to": "html",
       "type": "first_used",
-      "why": "Scraping forced me to read HTML structure"
+      "why": "Automating the lookups forced me to read HTML structure"
     },
     {
-      "from": "dian-validation-scraper",
+      "from": "client-id-validation",
       "to": "first-web-portfolio",
       "type": "led_to",
       "why": "HTML curiosity grew into web development"
@@ -945,12 +945,12 @@
     },
     {
       "from": "el-punto-layout-automation",
-      "to": "dian-validation-scraper",
+      "to": "client-id-validation",
       "type": "same_pattern",
       "why": "Repetitive work turned into a tool"
     },
     {
-      "from": "dian-validation-scraper",
+      "from": "client-id-validation",
       "to": "warranty-fastapi-analyzer",
       "type": "same_pattern",
       "why": "Manual data checking replaced by a script"
@@ -1138,8 +1138,8 @@
       "category": "methodology"
     },
     {
-      "slug": "web-scraping",
-      "name": "Web scraping",
+      "slug": "web-automation",
+      "name": "Web automation",
       "category": "methodology"
     },
     {
