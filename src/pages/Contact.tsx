@@ -8,7 +8,7 @@ export default function Contact() {
     <Layout title="Contact · Robinson Ochoa" footer={<Footer lead={false} />}>
       <Scene as="header" tone="dusk" stars={60} seed={20261022} maxY={70} className="page-head">
         <div className="wrap">
-          <ContactSection as="h1" id="contact-page-title" />
+          <ContactSection as="h1" id="contact-page-title" page />
           <Facts className="contact-page__facts" />
         </div>
       </Scene>
@@ -49,7 +49,8 @@ export default function Contact() {
           <section className="contact-other" aria-labelledby="contact-other-title">
             <h2 id="contact-other-title" className="heading-3">{contact.other.title}</h2>
             <p className="body muted-text">{contact.other.text}</p>
-            <p className="body"><a href={`mailto:${site.email}?subject=${encodeURIComponent(contact.other.subject)}`}>Write about a bottleneck</a></p>
+            <p className="body"><a href={`mailto:${site.email}?subject=${encodeURIComponent(contact.other.subject)}`}>{contact.other.link}</a></p>
+            <p className="body muted-text">{contact.other.chat} <ExternalLink className="contact-other__handle" href={site.whatsapp.url}>{site.whatsapp.handle}</ExternalLink></p>
           </section>
         </div>
       </Scene>

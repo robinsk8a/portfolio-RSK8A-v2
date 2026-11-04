@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Button, Scene } from '../components';
+import { Button, Scene, TrailSign } from '../components';
 import { Layout } from '../components/Layout';
 import { Footer } from '../components/Footer';
 import { cta, navItems } from '../content/site';
@@ -10,7 +10,7 @@ import { cta, navItems } from '../content/site';
  * A single-page app cannot send a real 404 status itself; the noindex tag keeps these URLs out of search results,
  * and the host's fallback rule (every path -> index.html) is what lets this page load at all.
  */
-export default function NotFound({ title = 'This page does not exist.', lead }: { title?: string; lead?: string }) {
+export default function NotFound({ title = "This path isn't on the map.", lead }: { title?: string; lead?: string }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -24,11 +24,12 @@ export default function NotFound({ title = 'This page does not exist.', lead }: 
   return (
     <Layout title="Page not found · Robinson Ochoa" footer={<Footer />}>
       <Scene as="header" tone="dusk" silhouette="trees" blend="dawn" stars={60} seed={20261022} maxY={66} fireflies className="page-head page-head--trees">
-        <div className="wrap stack">
-          <p className="label hero__kicker">{`// 404 · Not found`}</p>
+        <div className="wrap not-found">
+          <div className="stack">
+          <p className="label hero__kicker">{`// 404 · Off the trail`}</p>
           <h1 className="hero__title hero__title--md">{title}</h1>
           <p className="body-lg hero__lead">
-            {lead ?? <>Nothing lives at <code className="not-found__path">{pathname}</code>. It may have moved, or the link has a typo.</>}
+            {lead ?? <>Nothing lives at <code className="not-found__path">{pathname}</code>. It may have moved, or the link has a typo. These trails are marked:</>}
           </p>
           <div className="row">
             <Button variant="primary" to="/">{cta.home}</Button>
@@ -39,6 +40,8 @@ export default function NotFound({ title = 'This page does not exist.', lead }: 
               {navItems.map((item) => <li key={item.to}><Link to={item.to}>{item.label}</Link></li>)}
             </ul>
           </nav>
+          </div>
+          <TrailSign className="not-found__art" />
         </div>
       </Scene>
     </Layout>

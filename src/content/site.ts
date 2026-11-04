@@ -10,13 +10,21 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/robinson8a/',
   github: profile.social_links.github ?? 'https://github.com/robinsk8a',
   location: profile.location,
+  /* A WhatsApp username link (wa.me/<username>), never the phone number. Shown to clients on /contact only. */
+  whatsapp: { handle: '@robinsk8a', url: 'https://wa.me/robinsk8a' },
 };
 
 /* One contact block, used in the footer of every page and on /contact. Written for hiring teams first. */
 export const contact = {
   kicker: "Let's talk",
   title: 'Hiring a frontend or design engineer?',
-  lead: "Tell me about the role, the team and what you need built. I'll reply in English or Spanish.",
+  lead: 'Tell me about the role, the team and what you need built. I read every message myself and usually reply within a day, in English or Spanish.',
+  /* /contact only: the motif's third and last appearance, turned toward the reader's own users. "Personal" plays on "person". */
+  page: {
+    title: 'Want to make it personal?',
+    lead: "Let's build something for the person on the other side of your screen. I read every message myself and usually reply within a day, in English or Spanish.",
+    nudge: { before: 'No reply in two days? My spam filter may have caught it. A nudge on ', after: ' reaches me too.' },
+  },
   subject: 'Frontend / design engineer role',
   /* What makes a first message easy to answer: understand the problem first, as in every project. */
   prompts: [
@@ -25,7 +33,13 @@ export const contact = {
     { title: 'The problems', text: 'What you need designed, built or fixed first.' },
   ],
   /* The secondary audience: one line, not a second page. */
-  other: { title: 'Not hiring, but losing hours to the same task?', text: 'Tell me where the time goes. I can help you see the full picture and decide what to design and build first.', subject: 'A bottleneck worth fixing' },
+  other: {
+    title: 'Not hiring, but have something to build?',
+    text: "A website, a tool your team needs, or a system that has grown messy. Tell me who it's for and what gets in their way, and I'll help you see the full picture and decide what to design and build first.",
+    subject: 'A project to talk about',
+    link: 'Write about a project',
+    chat: 'Prefer to chat? Message me on WhatsApp:',
+  },
 };
 
 /*
@@ -65,8 +79,8 @@ export const cta = {
   contact: 'Get in touch',
 };
 
-/* Said once, in every footer: the numbers are mine and labelled; the example data is invented. */
-export const honesty = 'Every number here is my own measurement or estimate, labelled with how far to trust it. Example data in the case studies is made up; no client data is shown.';
+/* Said once, in every footer: the numbers are mine and labeled; the example data is invented. */
+export const honesty = 'Every number here is my own measurement or estimate, labeled with how far to trust it. Example data in the case studies is made up; no client data is shown.';
 
 /* Home is the brand mark, as on most sites; "Work" is the case-study index and stays active on each case. */
 export const navItems = [
@@ -109,6 +123,12 @@ export const statOutcomes: { slug: string; big?: string; text?: string }[] = [
   { slug: 'migrations-count', text: 'retail sites shoppers use today, each one migrated by me' },
   { slug: 'a11y-reach', text: 'teammates and designers in each accessibility session I ran' },
 ];
+
+/* The case studies, introduced on Home and on /work with the same line: each case starts with a person, and the last one is the reader. */
+export const casesIntro = {
+  title: 'Four people, four problems.',
+  line: 'A teammate, a shopper, my sister, and you. Each case starts with the person, then shows what I decided and why.',
+};
 
 export const steps = [
   { num: '01 · UNDERSTAND', title: 'See the full picture', text: "Find what people really need, including what they haven't put into words yet." },

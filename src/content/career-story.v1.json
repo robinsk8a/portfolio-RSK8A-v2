@@ -16,8 +16,8 @@
     "preferred_name": "Robinson",
     "handle": "robinsk8a",
     "brand": "R8a (Robinson 8a, read 'Ocho-a')",
-    "location": "Pereira, Colombia (remote, US clients)",
-    "positioning_line": "I design and build tools clear enough for anyone to use.",
+    "location": "Pereira, Colombia",
+    "positioning_line": "I design and build complete experiences for the person on the other side of the screen.",
     "social_links": {
       "website": "https://robinsk8a.com",
       "github": "https://github.com/robinsk8a",
@@ -40,7 +40,7 @@
       "slug": "design-engineer",
       "title": "Design Engineer",
       "is_primary": true,
-      "headline": "I design and build tools clear enough for anyone to use.",
+      "headline": "I design and build complete experiences for the person on the other side of the screen.",
       "summary": "Industrial engineer turned design engineer: sees the waste in a process, designs the fix, and builds it.",
       "pillars": [
         {
@@ -109,17 +109,17 @@
     }
   ],
   "story": {
-    "through_line": "I'm an industrial engineer who never left the factory floor; I just moved it online. Wherever people lose hours to repetitive work, I build the tool that gives them back.",
+    "through_line": "I didn't take the straight road. An engineering degree, a business that failed, years designing for other people's brands, then a side door into code. Each stop taught me one way of seeing, and I use all of them on every project.",
     "chapters": [
       {
         "slug": "ch1-seeing-systems",
         "order": 1,
-        "title": "Learning to see systems",
+        "title": "Find the problem first",
         "period": {
           "end": "2017"
         },
-        "hook": "Measure the process, then redesign it.",
-        "summary": "Industrial engineering at UCP: a rail-and-crane warehouse prototype (8-30% more capacity) and a feasibility study that taught me an idea must survive investors' numbers.",
+        "hook": "Measure before you change anything.",
+        "summary": "I studied industrial engineering in Pereira: capacity, waste, safety. At a fair I built a rail-and-crane warehouse prototype that held 8–30% more than standard racks, on paper. For my degree I studied an electric-motorcycle factory alone, from suppliers to returns. It worked on paper; then I learned investors expect more. An idea has to survive the numbers people will judge it by.",
         "entities": [
           "ucp-industrial-engineering",
           "warehouse-rail-crane",
@@ -129,13 +129,13 @@
       {
         "slug": "ch2-how-things-sell",
         "order": 2,
-        "title": "Learning how things sell",
+        "title": "Learn what people value",
         "period": {
           "start": "2018",
           "end": "2020"
         },
-        "hook": "One sale in a year taught more than a win would have.",
-        "summary": "Marketing studies at COTECNOVA and co-founding Koen LifeStyle. I funded it, led it, designed for it, read the numbers and closed it.",
+        "hook": "One sale in a year taught me more than a win would have.",
+        "summary": "I studied marketing and co-founded Koen LifeStyle, a custom T-shirt brand built on social media. I funded most of it, led the team, ran the marketing and designed the posts. After a year we had made one sale. I read the numbers and closed it. Having an idea doesn't make it valuable; people decide that.",
         "entities": [
           "cotecnova-marketing-technician",
           "koen-lifestyle",
@@ -145,13 +145,13 @@
       {
         "slug": "ch3-print-to-code",
         "order": 3,
-        "title": "From print to code",
+        "title": "See how things connect",
         "period": {
           "start": "2019-06",
           "end": "2021-06"
         },
-        "hook": "Making templates look better pulled me beneath the surface.",
-        "summary": "Marketing designer at COTECNOVA through the pandemic; first CSS experiments in email and WordPress templates; El Punto, where repetitive layout work became my first Python automation.",
+        "hook": "Stubborn email templates pulled me beneath the surface.",
+        "summary": "At COTECNOVA I went from intern to designer: a brand identity manual, billboards, brochures, social media and email campaigns, carried on from home through the pandemic. Wanting templates that looked and worked better, I opened the CSS. Pandemic cuts ended the contract. While I looked for work through the rest of 2020, I kept learning, including reinforcement learning through Hugging Face's courses. At El Punto, a retail group, I designed for several of its brands and wrote my first Python automation, for repetitive photo layouts. After six months I left to make room to learn.",
         "entities": [
           "cotecnova-internship",
           "cotecnova-designer",
@@ -163,13 +163,13 @@
       {
         "slug": "ch4-teaching-himself",
         "order": 4,
-        "title": "Teaching myself to build",
+        "title": "Build it myself",
         "period": {
           "start": "2021-07",
           "end": "2024-03"
         },
         "hook": "A tool for my sister taught me HTML.",
-        "summary": "Freelance social media design; Platzi Python and data courses; a DIAN validation tool that replaced 3-4 days of manual checks; my first web portfolio.",
+        "summary": "I worked as a freelance graphic and social media designer for brands in education, food, fashion and retail, and studied Python and data alongside. Then my sister needed her client list checked against the tax authority. I did it by hand first, then built the tool, ran every list for her, and retired it rather than bypass a bot check. Reading web pages to automate them pulled me into web development, and I built my first portfolio.",
         "entities": [
           "freelance-design",
           "fathers-day-2022-campaign",
@@ -182,12 +182,12 @@
       {
         "slug": "ch5-platform-specialist",
         "order": 5,
-        "title": "Turning bottlenecks into tools",
+        "title": "Build for the people around me",
         "period": {
           "start": "2024-03"
         },
-        "hook": "100+ site migrations, and a tool for every bottleneck I hit twice.",
-        "summary": "Contractor on Nationwide Marketing Group's platform team: site migrations, a SvelteKit dev tools platform, a warranty data workflow, an AI skill system and a 4+ month accessibility training series.",
+        "hook": "My teammates became my first users.",
+        "summary": "As a contractor through primeWorks, a staffing firm, I joined the platform team at Nationwide Marketing Group (NMG), migrating retail websites to a platform still being built: 100+ so far (estimate). When teammates lost time in long template files, I built them a tool. When the AI kept improvising, I wrote it rules. When accessibility became urgent, I studied WCAG and taught it to my team and the designers in a series that ran over four months.",
         "entities": [
           "nationwide",
           "site-migrations",
@@ -202,12 +202,12 @@
       {
         "slug": "ch6-own-platform",
         "order": 6,
-        "title": "Building my own platform",
+        "title": "Bring it all together",
         "period": {
           "start": "2026"
         },
-        "hook": "Applying the same method to my own career data.",
-        "summary": "A data-first career graph (PostgreSQL, Go, SvelteKit), a React portfolio that will run on it, and the R8a personal brand. Direction: Design Engineering, where the creative process and the code meet.",
+        "hook": "This time, the client was me.",
+        "summary": "I'm building a career graph for my own data (PostgreSQL, Go, SvelteKit), the Robinsk8a design system and this site on top of it, and the R8a mark. It's the first project where every lens is mine at once: the problem, the value, the feeling and the code. That is the work I want next: design engineering.",
         "entities": [
           "career-graph-platform",
           "react-portfolio",
@@ -219,7 +219,7 @@
   "educations": [
     {
       "slug": "ucp-industrial-engineering",
-      "institution": "Universidad Catolica de Pereira",
+      "institution": "Universidad Católica de Pereira",
       "degree": "B.S. Industrial Engineering",
       "field_of_study": "Industrial Engineering",
       "start_date": null,
@@ -282,8 +282,8 @@
       "start_date": "2018-06",
       "end_date": "2019-06",
       "date_precision": "approx",
-      "description": "Social-media-first custom T-shirt brand. Principal founder: funded most of it, set direction, led the team and marketing, then took over graphic concepts and social posts. Closed after one sale in about a year of marketing.",
-      "lessons": "An idea is not automatically a good idea. Define your value sharply; markets are full of competitors with better products, quality and prices. Learn inside companies before the next venture.",
+      "description": "A custom T-shirt brand built on social media, started with friends. I put in most of the money, set the direction, led the team and ran the marketing, and later designed the graphics and posts too. After about a year of marketing it had made one sale, so I closed it.",
+      "lessons": "Having an idea doesn't make it a good one. A newcomer needs a sharp reason to exist, because the market is already full of better products and prices. So I chose to learn inside companies before starting the next venture.",
       "skills": [
         "leadership",
         "marketing-strategy",
@@ -298,7 +298,7 @@
       "start_date": "2019-06",
       "end_date": "2020",
       "date_precision": "approx",
-      "description": "Professional internship with the marketing team; built the institution's brand identity manual. Went remote in March 2020.",
+      "description": "My professional internship, on the marketing team. My project was the institution's brand identity manual. When the pandemic hit in March 2020, the work moved home and carried on.",
       "skills": [
         "brand-identity",
         "graphic-design"
@@ -311,7 +311,7 @@
       "start_date": "2020",
       "end_date": "2020",
       "date_precision": "approx",
-      "description": "Print and digital design: brochures, planners, billboards, social assets, Mailchimp campaigns, WordPress updates. First CSS experiments. Contract not extended due to pandemic spending cuts.",
+      "description": "The same team then hired me as a designer for print and digital: brochures, planners, billboards, social media, Mailchimp campaigns and WordPress updates. Email and WordPress templates are where I first opened the CSS. Pandemic budget cuts ended the contract after about three months.",
       "technologies": [
         "css",
         "wordpress",
@@ -331,7 +331,7 @@
       "start_date": "2021-01",
       "end_date": "2021-06",
       "date_precision": "approx",
-      "description": "Mid-sized retail group in Cartago, Valle. Main accounts El Punto Stores and Gepcol Claro; light website maintenance; first Python automation. Left after about six months to grow technical skills.",
+      "description": "A retail group in Cartago, Valle, with stores, a restaurant, a bike shop, a telecom store and an embroidery shop. I designed, ran social media and bought ads, mostly for El Punto Stores and Gepcol Claro, and kept the websites up to date. I left after about six months to make room to study.",
       "technologies": [
         "python",
         "illustrator",
@@ -351,7 +351,7 @@
       "end_date": "2024-03",
       "date_precision": "month",
       "note": "Recurring social media work since mid-2021; formal freelance from Jun 2022.",
-      "description": "Social media compositions for clients in education, fashion, restaurants, immigration, retail and e-commerce. No client web work.",
+      "description": "Social media design for clients in education, fashion, restaurants, immigration, retail and e-commerce. They sent briefs and references; I built the posts and stories in Illustrator and Photoshop, through rounds of review. No web work for clients: my web skills came from my own projects.",
       "technologies": [
         "illustrator",
         "photoshop"
@@ -365,12 +365,12 @@
     {
       "slug": "nationwide",
       "company": "Nationwide Marketing Group",
-      "role": "Platform Specialist & Frontend (Contract)",
+      "role": "Platform Specialist & Frontend (Contract via primeWorks)",
       "start_date": "2024-03",
       "end_date": null,
       "is_current": true,
       "date_precision": "month",
-      "description": "Migrates member retailers' websites to an in-development CMS-like platform, validating data and working around platform limits with CSS and JavaScript. Builds tools for recurring bottlenecks and trained teammates on accessibility.",
+      "description": "Through primeWorks, I work on NMG's platform team. I migrate member retailers' websites to a CMS-like platform still in development, check their data, and work around the platform's limits with CSS and JavaScript. Along the way I build tools for the problems the team hits most, and I trained my teammates on accessibility.",
       "technologies": [
         "html",
         "css",
@@ -388,7 +388,8 @@
         "process-automation",
         "technical-training",
         "data-validation"
-      ]
+      ],
+      "contract_via": "primeWorks"
     }
   ],
   "projects": [
@@ -399,7 +400,7 @@
       "context": "ucp-industrial-engineering",
       "start_date": "2016",
       "date_precision": "approx",
-      "description": "Engineering-fair prototype of a high-density storage system using rails and a crane instead of forklift aisles.",
+      "description": "For an engineering fair, I built a prototype warehouse that moves stock with rails and a crane instead of forklift aisles. On paper it held 8–30% more, with fewer forklift accidents.",
       "skills": [
         "process-analysis"
       ]
@@ -411,7 +412,7 @@
       "context": "ucp-industrial-engineering",
       "start_date": "2017",
       "date_precision": "year",
-      "description": "Degree project: a Pereira factory for a roofed electric motorcycle with a wind-energy recharging concept. Solo study of parts, suppliers, prices, market surveys and return.",
+      "description": "My degree project, done alone: a factory in Pereira for a roofed electric motorcycle with a wind-energy charging idea. I researched parts, suppliers and prices, designed the market surveys and built the return case.",
       "skills": [
         "feasibility-analysis",
         "market-research"
@@ -424,7 +425,7 @@
       "context": "koen-lifestyle",
       "start_date": "2018-06",
       "date_precision": "approx",
-      "description": "Graphic concepts, social posts, video series and campaigns for Instagram and Facebook.",
+      "description": "With the team, I made the graphic concepts, posts, video series and campaigns for the brand's Instagram and Facebook.",
       "skills": [
         "graphic-design",
         "social-media-marketing"
@@ -437,7 +438,7 @@
       "context": "cotecnova-internship",
       "start_date": "2019",
       "date_precision": "approx",
-      "description": "Internship project: the institution's brand identity manual.",
+      "description": "My internship project: the full brand identity manual for the institution.",
       "skills": [
         "brand-identity"
       ]
@@ -449,7 +450,7 @@
       "context": "el-punto",
       "start_date": "2021",
       "date_precision": "approx",
-      "description": "Python script that saved steps straight from an Illustrator file and filled layout variations with different content. Mainly my own tool, and my first working automation.",
+      "description": "Product shoots meant placing photos into the same Illustrator layout again and again. I wrote a Python script that pulled the assets straight from the Illustrator file and filled the layout variations. It was mostly my own tool, and my first automation that worked.",
       "technologies": [
         "python",
         "illustrator"
@@ -466,7 +467,7 @@
       "start_date": "2022-06",
       "date_precision": "month",
       "url": "https://www.behance.net/gallery/147192217/Diseno-Redes-sociales-Multimarca-Dia-del-Padre-2022",
-      "description": "Story-format pieces for six local brands: one message in six brand voices, from flat illustration to moody photography.",
+      "description": "Story-format pieces for six local brands, from a pet daycare to a burger restaurant: one message, told in six brand voices, from flat illustration to moody photography.",
       "technologies": [
         "illustrator",
         "photoshop"
@@ -484,7 +485,7 @@
       "start_date": "2022-06",
       "date_precision": "approx",
       "status": "retired",
-      "description": "Built for my sister's accounting work. Looks up each client ID on the site of Colombia's tax authority (DIAN) and returns her client list with its four columns mirrored beside the originals, filled with DIAN's official data and colored green where they match and red where they don't. I did the job by hand first, then ran every list myself. I built my own rather than run unknown scripts on private data, and retired it when DIAN added a bot check rather than bypass it.",
+      "description": "Built for my sister's accounting work. It looked up each client ID on the website of Colombia's tax authority (DIAN). Her list came back with its four columns mirrored beside hers, filled with DIAN's official data: green where they match, red where they don't. I did the job by hand first, then ran every list myself, and retired the tool when DIAN added a bot check rather than bypass it.",
       "lessons": "Trust comes from small decisions: I wouldn't run unknown code on private data, and I retired the tool rather than bypass DIAN's bot check.",
       "technologies": [
         "python",
@@ -514,7 +515,8 @@
       ],
       "skills": [
         "web-design"
-      ]
+      ],
+      "description": "My first portfolio, finished in late 2023, just before I joined NMG."
     },
     {
       "slug": "site-migrations",
@@ -523,7 +525,7 @@
       "context": "nationwide",
       "start_date": "2024-03",
       "is_current": true,
-      "description": "I migrate appliance, furniture and mattress retailers' sites to a new platform myself, validating data and working around platform limits.",
+      "description": "I migrate US appliance, furniture and mattress retailers' websites to the new platform myself: 100+ so far (estimate). Each one means checking the data and working around what the platform can't do yet.",
       "technologies": [
         "html",
         "css",
@@ -543,7 +545,7 @@
       "start_date": "2024",
       "date_precision": "approx",
       "is_current": true,
-      "description": "SvelteKit tool anyone in the organization can use to build platform-ready page content from a form with a live preview, instead of find-and-replace in long template files: three partner templates (one used on many sites), a review showcase generator, gallery and video embed generators, nav coloring, fixes for service and highlight sections, and a CSV normalizer. Built on my own initiative; shared in the team chat, then adopted by the team and used across the organization.",
+      "description": "A SvelteKit tool anyone in the organization can use: fill in a form, see a live preview, copy platform-ready HTML, instead of find-and-replace in long template files. It holds three partner templates, a review showcase generator, gallery and video embed generators, nav coloring, section fixes and a CSV normalizer. I built it on my own initiative and shared it in the team chat; the team adopted it, and people across the organization use it now.",
       "lessons": "When the output uses the platform's own classes and works the first time, people stop double-checking it and start relying on it.",
       "technologies": [
         "sveltekit",
@@ -597,7 +599,7 @@
       "start_date": "2024",
       "date_precision": "approx",
       "status": "temporary until the platform automates it",
-      "description": "Turns warranty price ranges that exist only as formulas inside the platform into a sheet ready to import.",
+      "description": "Extended-warranty prices exist on the platform only as formulas. I built a way to turn those ranges into a sheet ready to import, so imports on the largest sites take minutes instead of hours.",
       "skills": [
         "process-automation",
         "data-validation"
@@ -641,7 +643,7 @@
       "start_date": "2026-01",
       "date_precision": "approx",
       "is_current": true,
-      "description": "AI skill system for site migrations: four skills (Bootstrap 5 migration with accessibility rules, brand layer, exact-match link migration, image updater) and two always-on rules, with reference data reshaped for the AI to read. Custom blocks use the platform's own color and font classes so they follow each retailer's brand. Written for Gemini in Antigravity; also runs in GitHub Copilot's agent in VS Code.",
+      "description": "Four skills and two always-on rules that teach an AI how our platform works. They move old Bootstrap to Bootstrap 5 with accessibility built in, apply each retailer's brand classes, move links only on an exact match, and update images. I reshaped the reference data so the AI reads it easily. I wrote it for Gemini in Antigravity, and it also runs in GitHub Copilot's agent in VS Code.",
       "technologies": [
         "html",
         "css",
@@ -663,7 +665,7 @@
       "context": "nationwide",
       "start_date": "2024",
       "date_precision": "approx",
-      "description": "After legal issues over inaccessible customer pages, my manager let me research WCAG. 30-60 min Teams sessions for my team and the design team over 4+ months: web standards, semantic HTML, CSS techniques, ARIA labels, accessible images and media.",
+      "description": "After legal issues over inaccessible customer pages, my manager gave me room to research WCAG. I turned it into a series of 30–60 minute sessions for my team and the design team, over 4+ months: web standards, semantic HTML, CSS techniques, ARIA labels, and accessible images and media.",
       "skills": [
         "accessibility-wcag",
         "technical-training"
@@ -676,7 +678,7 @@
       "context": "nationwide",
       "start_date": "2024",
       "date_precision": "approx",
-      "description": "Chrome extension that shows data the platform hides, such as full state names behind two-letter codes and the platform's own CSS classes, read from its JSON data.",
+      "description": "A Chrome extension I built to show data the platform hides, like full state names behind two-letter codes and the platform's own CSS classes, read from its JSON data.",
       "technologies": [
         "javascript"
       ]
@@ -688,7 +690,7 @@
       "context": "nationwide",
       "start_date": "2024",
       "date_precision": "approx",
-      "description": "Uses an inherited Playwright script to speed up initial client account setup. Not my original work.",
+      "description": "I speed up new client account setup with a Playwright script I inherited from the team. I didn't write it.",
       "technologies": [
         "python",
         "playwright"
@@ -702,7 +704,7 @@
       "start_date": "2026",
       "date_precision": "approx",
       "is_current": true,
-      "description": "Career platform built on data: enter your experience once, and it ranks what matters most for a portfolio, a CV or a recruiter.",
+      "description": "A career platform built on data: I enter my experience once, and it ranks what matters most for a portfolio, a CV or a recruiter. Built with PostgreSQL, Go and SvelteKit; this site will eventually run on it.",
       "technologies": [
         "postgresql",
         "go",
@@ -732,7 +734,7 @@
       "start_date": "2026-10",
       "date_precision": "month",
       "is_current": true,
-      "description": "My own design system, Robinsk8a (Moonlit and Daylight themes, card-stock components, a night-forest page journey, the R8a monogram), and the React portfolio built on it, which reads every fact from this career story. Started over after a first 2026 version I didn't like.",
+      "description": "My own design system, Robinsk8a, with Moonlit and Daylight themes, card-stock components, a night-forest page journey and the R8a monogram, and the React site built on it. Every fact on the site is read from this career data. I started over after a first 2026 version I didn't like.",
       "lessons": "A system pays off when the content changes: one sync of my career data updates every page.",
       "technologies": [
         "react",
@@ -761,7 +763,7 @@
       "context": "personal",
       "start_date": "2026-10",
       "date_precision": "month",
-      "description": "Monoline sigil joining R, 8 and a; oval-based construction.",
+      "description": "A monoline mark joining R, 8 and a, drawn from ovals.",
       "skills": [
         "brand-identity"
       ]
@@ -772,7 +774,7 @@
       "slug": "warehouse-capacity",
       "project": "warehouse-rail-crane",
       "metric": "Storage capacity vs standard-rack warehouse",
-      "after": "+8-30%",
+      "after": "+8–30%",
       "confidence": "calculated",
       "basis": "Capacity calculation against a standard-rack layout"
     },
@@ -780,7 +782,7 @@
       "slug": "feasibility-roi",
       "project": "electric-motorcycle-feasibility",
       "metric": "Projected return",
-      "after": "17-20%",
+      "after": "17–20%",
       "benchmark": "~30% typically expected by serious investors",
       "confidence": "calculated",
       "verdict": "Feasible on paper; needed reframing to attract funding"
@@ -796,8 +798,8 @@
       "slug": "dian-time",
       "project": "client-id-validation",
       "metric": "Client validation time",
-      "before": "3-4 full days",
-      "after": "30-40 min per run",
+      "before": "3–4 full days",
+      "after": "30–40 min per run",
       "confidence": "self_reported",
       "basis": "Run time includes deliberate pauses so DIAN's site was never overloaded"
     },
@@ -812,7 +814,7 @@
       "slug": "oshop-update-time",
       "project": "oshop-dev-tools",
       "metric": "Routine update time",
-      "before": "10-15 min",
+      "before": "10–15 min",
       "after": "~3 min",
       "confidence": "estimate"
     },
@@ -820,8 +822,8 @@
       "slug": "warranty-import-time",
       "project": "warranty-excel-method",
       "metric": "Import prep on the largest sites",
-      "before": "4-5 h",
-      "after": "20-40 min",
+      "before": "4–5 h",
+      "after": "20–40 min",
       "confidence": "self_reported"
     },
     {
@@ -836,7 +838,7 @@
       "slug": "a11y-reach",
       "project": "accessibility-training-series",
       "metric": "Attendees per session",
-      "after": "10-15",
+      "after": "10–15",
       "duration": "4+ months",
       "confidence": "self_reported"
     },
@@ -947,7 +949,7 @@
       "from": "el-punto-layout-automation",
       "to": "client-id-validation",
       "type": "same_pattern",
-      "why": "Repetitive work turned into a tool"
+      "why": "A slow layout task became my first automation"
     },
     {
       "from": "client-id-validation",

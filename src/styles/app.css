@@ -9,8 +9,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* Fallback ring for anything focusable without its own; components override it with their double ring. */
 :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
 /* Heading-sized links read as titles: no underline until hovered, like card titles. */
-.chapters-mini__link, .related a.heading-3 { color: var(--ink); text-decoration: none; }
-.chapters-mini__link:hover, .related a.heading-3:hover { color: var(--primary-strong); text-decoration: underline; text-decoration-thickness: 2px; }
+.related a.heading-3 { color: var(--ink); text-decoration: none; }
+.related a.heading-3:hover { color: var(--primary-strong); text-decoration: underline; text-decoration-thickness: 2px; }
 h1, h2, h3, p, dl, dd, ul { margin: 0; }
 .skip { position: absolute; left: var(--space-4); top: -48px; z-index: 30; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-raised); color: var(--ink); }
 .skip:focus { top: var(--space-2); }
@@ -141,8 +141,6 @@ td { font: var(--text-code); color: var(--ink); }
 .timeline__lesson { padding-left: var(--space-4); border-left: 2px solid var(--accent); }
 .outcomes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .outcome { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
-.chapters-mini { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6); width: 100%; }
-.chapters-mini li { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-4); border-top: 2px solid var(--primary); }
 
 /* Lists that are styled as rows or grids keep list semantics but drop the bullets. */
 ul.row, ol.row, ul.cards { list-style: none; margin: 0; padding: 0; }
@@ -251,7 +249,7 @@ ul.row, ol.row, ul.cards { list-style: none; margin: 0; padding: 0; }
 .timeline__case .label { color: var(--ink-subtle); white-space: nowrap; }
 .timeline__more { gap: var(--space-1) var(--space-4); font: var(--text-small); }
 .timeline__more a { display: inline-flex; align-items: center; min-height: 32px; border-radius: var(--radius-sm); }
-.timeline__case:focus-visible, .timeline__more a:focus-visible, .chapters-mini__link:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--focus-ring); }
+.timeline__case:focus-visible, .timeline__more a:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--focus-ring); }
 
 /* External links: a small arrow after the text, never wrapped away from its last word. */
 .ext__icon { display: inline-block; width: .7em; height: .7em; margin-left: .25em; vertical-align: .05em; flex: none; }
@@ -306,3 +304,27 @@ ul.row, ol.row, ul.cards { list-style: none; margin: 0; padding: 0; }
   .case-video__media { display: none; }
   .case-video__stills { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6); }
 }
+
+/* 404: copy beside the trail sign; the sign goes first on narrow screens so the joke lands before the links. */
+.not-found { display: grid; gap: var(--space-8); align-items: center; }
+@media (min-width: 860px) { .not-found { grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); } }
+.not-found__art { width: 100%; max-width: 340px; height: auto; justify-self: center; overflow: visible; }
+@media (max-width: 859px) { .not-found__art { order: -1; max-width: 240px; } }
+.trail-sign__ground { fill: var(--scene-hill); opacity: 0.55; }
+.trail-sign__post { fill: var(--stock-clay-deep); }
+.trail-sign__board { fill: var(--stock-clay); stroke: var(--stock-clay-deep); stroke-width: 1.5; }
+.trail-sign__grain { fill: none; stroke: var(--stock-clay-deep); stroke-width: 1.4; stroke-linecap: round; opacity: 0.4; }
+.trail-sign__text { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; fill: var(--stock-clay-label); }
+.trail-sign__hole { fill: var(--stock-clay-deep); }
+.trail-sign__nail { fill: var(--ink-subtle); }
+.trail-sign__grass { fill: var(--scene-tree); }
+.trail-sign__hang { transform-box: view-box; transform-origin: 146px 191px; transform: rotate(-26deg); animation: trail-swing 4.5s ease-in-out infinite alternate; }
+.trail-sign__fly { fill: var(--firefly); filter: drop-shadow(0 0 4px var(--firefly)); transform-box: fill-box; animation: trail-fly 7s ease-in-out infinite alternate; }
+.trail-sign__fly--2 { animation-duration: 9s; animation-delay: -3s; }
+.trail-sign__fly--3 { animation-duration: 8s; animation-delay: -5s; }
+.trail-sign__fly--4 { animation-duration: 10s; animation-delay: -2s; }
+@keyframes trail-swing { from { transform: rotate(-23deg); } to { transform: rotate(-30deg); } }
+@keyframes trail-fly { 0% { transform: translate(0, 0); opacity: 0.35; } 50% { opacity: 1; } 100% { transform: translate(10px, -16px); opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .trail-sign__hang, .trail-sign__fly { animation: none; } }
+.contact__nudge { color: var(--ink-muted); max-width: 48ch; }
+.contact-other__handle { color: var(--ink); font-weight: 600; }

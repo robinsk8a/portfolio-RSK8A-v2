@@ -18,7 +18,7 @@ export default function Story() {
       <Scene as="header" tone="dusk" stars={60} seed={20261026} maxY={70} className="page-head">
         <div className="wrap stack">
           <p className="label hero__kicker">{`// Story`}</p>
-          <h1 className="hero__title hero__title--md">From the factory floor to the browser.</h1>
+          <h1 className="hero__title hero__title--md">The scenic route to design engineering.</h1>
           <p className="body-lg hero__lead">{throughLine}</p>
         </div>
       </Scene>

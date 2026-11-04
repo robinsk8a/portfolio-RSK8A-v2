@@ -17,3 +17,4 @@ export { ContactSection } from './ContactSection';
 export { ExternalLink } from './ExternalLink';
 export { Facts } from './Facts';
 export { About } from './About';
+export { TrailSign } from './TrailSign';

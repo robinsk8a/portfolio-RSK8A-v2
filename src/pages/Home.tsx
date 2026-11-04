@@ -1,11 +1,9 @@
-import { Link } from 'react-router-dom';
 import { About, Button, CaseCards, ConfidenceBadge, Facts, Scene, SectionLabel, ThemeToggle } from '../components';
 import { Layout } from '../components/Layout';
 import { Footer } from '../components/Footer';
-import { cta, hero, statOutcomes, steps } from '../content/site';
+import { casesIntro, cta, hero, statOutcomes, steps } from '../content/site';
 import { getOutcome, outcomeValue } from '../content/career';
 import { evidence } from '../content/evidence';
-import { chapters, formatPeriod } from '../content/story';
 
 const stats = statOutcomes.flatMap(({ slug, big, text }) => {
   const o = getOutcome(slug);
@@ -58,26 +56,12 @@ export default function Home() {
         </div>
 
         <div className="wrap stack stack--lg">
-          <SectionLabel label="Selected work" title="Case studies">Each case leads with the outcome, then shows how I got there.</SectionLabel>
+          <SectionLabel label="Selected work" title={casesIntro.title}>{casesIntro.line}</SectionLabel>
           <CaseCards />
         </div>
 
         <div className="wrap">
           <About />
-        </div>
-
-        <div className="wrap stack stack--lg">
-          <SectionLabel label="Story" title="How I got here">Six chapters, from industrial engineering to building tools people use every day.</SectionLabel>
-          <ol className="chapters-mini">
-            {chapters.map((ch) => (
-              <li key={ch.slug}>
-                <p className="label muted">{formatPeriod(ch.period)}</p>
-                <h3 className="heading-3"><Link className="chapters-mini__link" to={`/story#${ch.slug}`}>{ch.title}</Link></h3>
-                <p className="body muted-text">{ch.hook}</p>
-              </li>
-            ))}
-          </ol>
-          <div><Button variant="secondary" to="/story">{cta.story}</Button></div>
         </div>
       </Scene>
 

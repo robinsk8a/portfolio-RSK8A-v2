@@ -51,7 +51,7 @@ export const skillSystemNarrative: CaseNarrative = {
   turn: {
     title: 'Rules written once, for machines and people.',
     paragraphs: [
-      'The same standards reached my team another way. When accessibility became a company priority, my manager let me research WCAG, and I turned it into a training series: 30 to 60 minute sessions over 4+ months, about 10 to 15 people each, covering semantic HTML, ARIA labels and accessible images. The skills follow the same rules the team learned.',
+      'The same standards reached my team another way. When accessibility became a company priority, my manager let me research WCAG, and I turned it into a training series: 30–60 minute sessions over 4+ months, about 10–15 people each, covering semantic HTML, ARIA labels and accessible images. The skills follow the same rules the team learned.',
     ],
   },
   learnedTitle: 'Shape the tool to the job.',

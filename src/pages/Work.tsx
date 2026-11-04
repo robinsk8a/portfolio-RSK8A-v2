@@ -1,8 +1,7 @@
 import { Button, CaseCards, Scene } from '../components';
 import { Layout } from '../components/Layout';
 import { Footer } from '../components/Footer';
-import { profile } from '../content/career';
-import { cta } from '../content/site';
+import { casesIntro, cta } from '../content/site';
 
 export default function Work() {
   return (
@@ -11,7 +10,7 @@ export default function Work() {
         <div className="wrap stack">
           <p className="label hero__kicker">{`// Selected work`}</p>
           <h1 className="hero__title hero__title--md">Case studies</h1>
-          <p className="body-lg hero__lead">{`${profile.positioning_line} Each case leads with the outcome, then shows how I got there.`}</p>
+          <p className="body-lg hero__lead">{casesIntro.line}</p>
         </div>
       </Scene>
       <Scene tone="work" silhouette="hills" blend="dawn" stars={28} seed={424242} mist className="band" label="Case studies">
