@@ -147,11 +147,11 @@
         "order": 3,
         "title": "See how things connect",
         "period": {
-          "start": "2019-06",
-          "end": "2021-06"
+          "start": "2020-03",
+          "end": "2022-03"
         },
         "hook": "Stubborn email templates pulled me beneath the surface.",
-        "summary": "At COTECNOVA I went from intern to designer: a brand identity manual, billboards, brochures, social media and email campaigns, carried on from home through the pandemic. Wanting templates that looked and worked better, I opened the CSS. Pandemic cuts ended the contract. While I looked for work through the rest of 2020, I kept learning, including reinforcement learning through Hugging Face's courses. At El Punto, a retail group, I designed for several of its brands and wrote my first Python automation, for repetitive photo layouts. After six months I left to make room to learn.",
+        "summary": "I joined COTECNOVA's marketing team as an intern in March 2020, just as the pandemic reached Colombia, and the work moved home. My project was the institution's brand identity manual. The team then hired me as a designer for billboards, brochures, social media and email campaigns, and wanting templates that looked and worked better, I opened the CSS. Pandemic cuts ended that contract after four months, and jobs were hard to find. Through most of 2021 I kept learning: I finished my marketing degree and studied reinforcement learning through Hugging Face's courses. Near the end of 2021 I joined El Punto, a retail group, where I designed for several of its brands and wrote my first Python automation, for repetitive photo layouts. After six months I left to make room to learn.",
         "entities": [
           "cotecnova-internship",
           "cotecnova-designer",
@@ -165,11 +165,11 @@
         "order": 4,
         "title": "Build it myself",
         "period": {
-          "start": "2021-07",
+          "start": "2022-04",
           "end": "2024-03"
         },
         "hook": "A tool for my sister taught me HTML.",
-        "summary": "I worked as a freelance graphic and social media designer for brands in education, food, fashion and retail, and studied Python and data alongside. Then my sister needed her client list checked against the tax authority. I did it by hand first, then built the tool, ran every list for her, and retired it rather than bypass a bot check. Reading web pages to automate them pulled me into web development, and I built my first portfolio.",
+        "summary": "After El Punto I studied Python and data at Platzi. In May 2022 my sister needed her client list checked against the tax authority. I did it by hand first, then built the tool, ran every list for her, and retired it rather than bypass a bot check. Reading web pages to automate them pulled me into web development. From June 2022 I also freelanced as a graphic and social media designer, and built my first portfolio.",
         "entities": [
           "freelance-design",
           "fathers-day-2022-campaign",
@@ -282,7 +282,7 @@
       "start_date": "2018-06",
       "end_date": "2019-06",
       "date_precision": "approx",
-      "description": "A custom T-shirt brand built on social media, started with friends. I put in most of the money, set the direction, led the team and ran the marketing, and later designed the graphics and posts too. After about a year of marketing it had made one sale, so I closed it.",
+      "description": "A custom T-shirt brand sold through social media, started with friends. We kept blank shirts in many colors and sent each order to a printing partner, so nothing was printed until it sold. I put in most of the money, set the direction, led the team and ran the marketing, and later designed the graphics and posts. After about a year of marketing it had made one sale, so I closed it.",
       "lessons": "Having an idea doesn't make it a good one. A newcomer needs a sharp reason to exist, because the market is already full of better products and prices. So I chose to learn inside companies before starting the next venture.",
       "skills": [
         "leadership",
@@ -295,9 +295,9 @@
       "slug": "cotecnova-internship",
       "company": "COTECNOVA",
       "role": "Marketing Design Intern",
-      "start_date": "2019-06",
-      "end_date": "2020",
-      "date_precision": "approx",
+      "start_date": "2020-03",
+      "end_date": "2020-07",
+      "date_precision": "month",
       "description": "My professional internship, on the marketing team. My project was the institution's brand identity manual. When the pandemic hit in March 2020, the work moved home and carried on.",
       "skills": [
         "brand-identity",
@@ -308,10 +308,10 @@
       "slug": "cotecnova-designer",
       "company": "COTECNOVA",
       "role": "Marketing Designer",
-      "start_date": "2020",
-      "end_date": "2020",
-      "date_precision": "approx",
-      "description": "The same team then hired me as a designer for print and digital: brochures, planners, billboards, social media, Mailchimp campaigns and WordPress updates. Email and WordPress templates are where I first opened the CSS. Pandemic budget cuts ended the contract after about three months.",
+      "start_date": "2020-08",
+      "end_date": "2020-11",
+      "date_precision": "month",
+      "description": "The same team then hired me as a designer for print and digital: brochures, planners, billboards, social media, Mailchimp campaigns and WordPress updates. Email and WordPress templates are where I first opened the CSS. Pandemic budget cuts ended the contract after four months.",
       "technologies": [
         "css",
         "wordpress",
@@ -328,9 +328,9 @@
       "slug": "el-punto",
       "company": "El Punto",
       "role": "Designer, Social Media Manager & Media Buyer",
-      "start_date": "2021-01",
-      "end_date": "2021-06",
-      "date_precision": "approx",
+      "start_date": "2021-10",
+      "end_date": "2022-03",
+      "date_precision": "month",
       "description": "A retail group in Cartago, Valle, with stores, a restaurant, a bike shop, a telecom store and an embroidery shop. I designed, ran social media and bought ads, mostly for El Punto Stores and Gepcol Claro, and kept the websites up to date. I left after about six months to make room to study.",
       "technologies": [
         "python",
@@ -425,7 +425,7 @@
       "context": "koen-lifestyle",
       "start_date": "2018-06",
       "date_precision": "approx",
-      "description": "With the team, I made the graphic concepts, posts, video series and campaigns for the brand's Instagram and Facebook.",
+      "description": "With the team, I made the graphic concepts, posts, video series and campaigns for the brand's Instagram and Facebook: product mockups to save on photo costs, plus modeling sessions with the shirts.",
       "skills": [
         "graphic-design",
         "social-media-marketing"
@@ -436,7 +436,7 @@
       "title": "COTECNOVA brand identity manual",
       "project_type": "component",
       "context": "cotecnova-internship",
-      "start_date": "2019",
+      "start_date": "2020",
       "date_precision": "approx",
       "description": "My internship project: the full brand identity manual for the institution.",
       "skills": [
