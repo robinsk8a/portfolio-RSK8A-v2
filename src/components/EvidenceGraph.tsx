@@ -1,11 +1,11 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CardStock } from './CardStock';
 import { ConfidenceBadge } from './ConfidenceBadge';
 import { GraphNode } from './GraphNode';
 import { icons } from './icons';
 import { edgePath } from '../lib/graph';
-import { EVIDENCE_KINDS, evidence, nodeFromSearch, type EvidenceKind } from '../content/evidence';
+import { evidence, nodeFromSearch, withSelection, type EvidenceKind } from '../content/evidence';
 
 const KIND_LABEL: Record<EvidenceKind, string> = { outcome: 'Outcome', project: 'Project', skill: 'Skill', tool: 'Tool' };
 /** Columns sit side by side from here up; below it they stack as lists and the lines are hidden. Keep in step with app.css. */
@@ -26,20 +26,22 @@ export function EvidenceGraph() {
   const lit = new Set([selected, ...connected]);
 
   const [announce, setAnnounce] = useState('');
+  // Announced from the selection itself, not from a click handler, so a pick in the hero sky is announced as well.
+  const announced = useRef(selected);
+  useEffect(() => {
+    if (announced.current === selected) return; // not on first load (nor on StrictMode's second run)
+    announced.current = selected;
+    const n = evidence.nodes.get(selected)!;
+    setAnnounce(`${KIND_LABEL[n.kind]} selected: ${n.label}${n.value ? `, ${n.value}` : ''}. Connected to ${evidence.neighbours[selected]?.length ?? 0} items.`);
+  }, [selected]);
   const stage = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const pills = useRef(new Map<string, HTMLElement>());
   const [lines, setLines] = useState<Line[]>([]);
 
   const select = useCallback((id: string) => {
-    const next = new URLSearchParams(params);
-    EVIDENCE_KINDS.forEach((k) => next.delete(k));
-    const [kind, slug] = id.split(':');
-    next.set(kind, slug);
     // Replace, not push: exploring should not fill the Back button with every click.
-    setParams(next, { replace: true });
-    const n = evidence.nodes.get(id)!;
-    setAnnounce(`${KIND_LABEL[n.kind]} selected: ${n.label}${n.value ? `, ${n.value}` : ''}. Connected to ${evidence.neighbours[id]?.length ?? 0} items.`);
+    setParams(withSelection(params, id), { replace: true });
     // In the stacked layout the card sits above the lists; bring it back into view when it is off screen.
     if (!window.matchMedia(COLUMNS).matches) {
       const r = card.current?.getBoundingClientRect();
@@ -75,7 +77,7 @@ export function EvidenceGraph() {
 
   return (
     <div className="eg">
-      <div ref={card} className="eg__card">
+      <div ref={card} id="evidence-detail" className="eg__card" tabIndex={-1}>
         <CardStock tone="paper" className="detail" titleAs="h2" kicker={KIND_LABEL[current.kind]} title={current.title} description={current.text} badge={icons.star}>
           {current.value ? <p className="body eg__value"><strong>{current.value}</strong></p> : null}
           {current.confidence ? <div><ConfidenceBadge confidence={current.confidence} /></div> : null}

@@ -118,3 +118,12 @@ export function nodeFromSearch(params: URLSearchParams) {
   }
   return undefined;
 }
+
+/** The search params with `id` as the only selection; every place that selects a node goes through this. */
+export function withSelection(params: URLSearchParams, id: string) {
+  const next = new URLSearchParams(params);
+  EVIDENCE_KINDS.forEach((k) => next.delete(k));
+  const [kind, slug] = id.split(':');
+  next.set(kind, slug);
+  return next;
+}

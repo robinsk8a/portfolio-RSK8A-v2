@@ -241,6 +241,83 @@ ul.row, ol.row, ul.cards { list-style: none; margin: 0; padding: 0; }
   .eg__col--skill .eg__sub { margin-top: 0; }
 }
 
+/* Evidence hero constellation: the graph as a night sky beside the page title. Desktop only; the list below is the full path. */
+.hc {
+  --hc-core: #ffffff; --hc-project: var(--accent); --hc-outcome: var(--primary); --hc-skill: #f3d9ae; --hc-tool: #9fd0e0;
+  display: none;
+}
+/* On the Daylight sky a white core disappears, so the core takes the star's own, deeper colour. */
+[data-theme="light"] .hc { --hc-core: #fffaf0; --hc-skill: #b77d2c; --hc-tool: #2f7f98; }
+@media (min-width: 64em) {
+  .page-head__split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 42%); column-gap: clamp(32px, 4vw, 64px); align-items: center; }
+  .hc { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+}
+.hc__frame { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+.hc__star { cursor: pointer; }
+.hc__spike { pointer-events: none; }
+.hc__star circle { transform-box: fill-box; transform-origin: center; transition: transform 200ms ease; }
+.hc__star[data-hover="true"] circle { transform: scale(1.4); }
+/* Hover: full brightness, no twinkle dip, spikes at their brightest, so the star under the pointer is unmistakable. */
+.hc__star[data-hover="true"] .hc__twinkle { animation: none; opacity: 1; }
+/* Project stars as real buttons: an invisible 40px target over each star, with the site's focus ring. */
+.hc__hit { position: absolute; width: 40px; height: 40px; transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.hc__hit:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--focus-ring); }
+.hc__sky { display: block; width: 100%; height: 100%; overflow: visible; }
+.hc__lines { fill: none; stroke: var(--primary-strong); stroke-width: 0.22; stroke-linecap: round; opacity: 0.7; }
+.hc__star { opacity: 0.42; transition: opacity 240ms ease; }
+.hc__star[data-kind="project"] { opacity: 0.55; }
+.hc__star[data-on="true"] { opacity: 1; }
+.hc__spike { fill: var(--hc-core); opacity: 0.45; }
+.hc__star[data-kind="project"] .hc__spike { fill: color-mix(in srgb, var(--hc-core) 55%, var(--hc-project)); opacity: 0.4; }
+.hc__star[data-on="true"] .hc__spike { opacity: 0.6; }
+.hc__star[data-selected="true"] .hc__spike { opacity: 0.8; }
+/* Name preview: a small label beside the star, offset clear of its glow. */
+.hc__tip {
+  --tip-x: -50%; --tip-y: calc(-100% - 18px);
+  position: absolute; z-index: 3; display: inline-flex; align-items: baseline; gap: var(--space-2); max-width: 260px; margin: 0;
+  padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--canvas) 88%, transparent); color: var(--ink); font: var(--text-small); white-space: nowrap;
+  transform: translate(var(--tip-x), var(--tip-y)); box-shadow: 0 4px 16px rgb(0 0 0 / .25);
+}
+.hc__tip[data-side="below"] { --tip-y: 18px; }
+.hc__tip[data-align="start"] { --tip-x: -16px; }
+.hc__tip[data-align="end"] { --tip-x: calc(-100% + 16px); }
+.hc__tip > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.hc__tip strong { color: var(--primary-strong); font-weight: 600; }
+.hc__tip-kind { font: var(--text-code); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.hc__tip[data-kind="project"] .hc__tip-kind { color: var(--accent-strong); }
+.hc__tip[data-kind="outcome"] .hc__tip-kind { color: var(--primary-strong); }
+.hc__tip[data-kind="skill"] .hc__tip-kind,
+.hc__tip[data-kind="tool"] .hc__tip-kind { color: var(--ink-muted); }
+@media (prefers-reduced-motion: no-preference) { .hc__tip { animation: hc-tip 160ms ease-out; } }
+@keyframes hc-tip { from { opacity: 0; } }
+@media (forced-colors: active) { .hc__tip { border-color: CanvasText; } }
+/* Hover wins over every resting state (kept after them so it does). */
+.hc__star[data-hover="true"] { opacity: 1; }
+.hc__star[data-hover="true"] .hc__spike { opacity: 0.85; }
+.hc__caption { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: var(--space-2); color: var(--ink); font: var(--text-small); }
+.hc__details { padding: 0 2px; border: 0; background: none; color: var(--primary-strong); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hc__details:hover { color: var(--ink); }
+.hc__details:focus-visible { outline: 2px solid transparent; border-radius: var(--radius-sm); box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--focus-ring); }
+.eg__card:focus { outline: none; }
+/* Hints that the sky is interactive. All retire after the first pick; none move under reduced motion. */
+.hc__hint { margin: 0; color: var(--ink-subtle); font: var(--text-small); transition: opacity 400ms ease, visibility 400ms; }
+.hc[data-explored="true"] .hc__hint { opacity: 0; visibility: hidden; }
+.hc__ripple { fill: none; stroke: var(--hc-project); stroke-width: 0.25; opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+.hc__body { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .hc__ripple { animation: hc-ripple 1.8s ease-out 2 forwards; }
+  /* Ambient twinkle: every star on its own seeded clock, brightness only. */
+  .hc__twinkle { animation-name: hc-twinkle; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .hc:not([data-explored="true"]) .hc__star[data-kind="project"] .hc__body { animation: hc-breathe 6s ease-in-out infinite; }
+}
+@keyframes hc-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: var(--tw-lo, .6); } }
+@keyframes hc-ripple { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+@keyframes hc-breathe { 0%, 100% { opacity: .78; transform: scale(1); } 50% { opacity: 1; transform: scale(1.14); } }
+.hc__kind { font: var(--text-code); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
+@media (prefers-reduced-motion: reduce) { .hc__star, .hc__star circle { transition: none; } }
+@media (forced-colors: active) { .hc__lines { stroke: Highlight; } }
+
 /* 404 */
 .not-found__path { font: var(--text-code); padding: 1px var(--space-2); border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--ink); overflow-wrap: anywhere; }
 .not-found__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2); border-radius: var(--radius-sm); }

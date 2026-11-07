@@ -18,3 +18,4 @@ export { ExternalLink } from './ExternalLink';
 export { Facts } from './Facts';
 export { About } from './About';
 export { TrailSign } from './TrailSign';
+export { HeroConstellation } from './HeroConstellation';
