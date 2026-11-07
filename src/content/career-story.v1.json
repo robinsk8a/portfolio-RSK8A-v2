@@ -151,7 +151,7 @@
           "end": "2022-03"
         },
         "hook": "Stubborn email templates pulled me beneath the surface.",
-        "summary": "I joined COTECNOVA's marketing team as an intern in March 2020, just as the pandemic reached Colombia, and the work moved home. My project was the institution's brand identity manual. The team then hired me as a designer for billboards, brochures, social media and email campaigns, and wanting templates that looked and worked better, I opened the CSS. Pandemic cuts ended that contract after four months, and jobs were hard to find. Through most of 2021 I kept learning: I finished my marketing degree and studied reinforcement learning through Hugging Face's courses. Near the end of 2021 I joined El Punto, a retail group, where I designed for several of its brands and wrote my first Python automation, for repetitive photo layouts. After six months I left to make room to learn.",
+        "summary": "I joined COTECNOVA's marketing team as an intern in March 2020, just as the pandemic reached Colombia, and the work moved home. My project was the institution's brand identity manual. The team then hired me as a designer for billboards, brochures, social media and email campaigns, and wanting templates that looked and worked better, I opened the CSS. Pandemic cuts ended that contract after five months, and jobs were hard to find. Through most of 2021 I kept learning: I finished my marketing degree and studied reinforcement learning through Hugging Face's courses. Near the end of 2021 I joined El Punto, a retail group, where I designed for several of its brands and wrote my first Python automation, for repetitive photo layouts. After six months I left to make room to learn.",
         "entities": [
           "cotecnova-internship",
           "cotecnova-designer",
@@ -279,9 +279,9 @@
       "slug": "koen-lifestyle",
       "company": "Koen LifeStyle",
       "role": "Co-founder",
-      "start_date": "2018-06",
-      "end_date": "2019-06",
-      "date_precision": "approx",
+      "start_date": "2018-03",
+      "end_date": "2019-04",
+      "date_precision": "month",
       "description": "A custom T-shirt brand sold through social media, started with friends. We kept blank shirts in many colors and sent each order to a printing partner, so nothing was printed until it sold. I put in most of the money, set the direction, led the team and ran the marketing, and later designed the graphics and posts. After about a year of marketing it had made one sale, so I closed it.",
       "lessons": "Having an idea doesn't make it a good one. A newcomer needs a sharp reason to exist, because the market is already full of better products and prices. So I chose to learn inside companies before starting the next venture.",
       "skills": [
@@ -296,7 +296,7 @@
       "company": "COTECNOVA",
       "role": "Marketing Design Intern",
       "start_date": "2020-03",
-      "end_date": "2020-07",
+      "end_date": "2020-06",
       "date_precision": "month",
       "description": "My professional internship, on the marketing team. My project was the institution's brand identity manual. When the pandemic hit in March 2020, the work moved home and carried on.",
       "skills": [
@@ -308,10 +308,10 @@
       "slug": "cotecnova-designer",
       "company": "COTECNOVA",
       "role": "Marketing Designer",
-      "start_date": "2020-08",
+      "start_date": "2020-07",
       "end_date": "2020-11",
       "date_precision": "month",
-      "description": "The same team then hired me as a designer for print and digital: brochures, planners, billboards, social media, Mailchimp campaigns and WordPress updates. Email and WordPress templates are where I first opened the CSS. Pandemic budget cuts ended the contract after four months.",
+      "description": "The same team then hired me as a designer for print and digital: brochures, planners, billboards, social media, Mailchimp campaigns and WordPress updates. Email and WordPress templates are where I first opened the CSS. Pandemic budget cuts ended the contract after five months.",
       "technologies": [
         "css",
         "wordpress",
@@ -354,7 +354,8 @@
       "description": "Social media design for clients in education, fashion, restaurants, immigration, retail and e-commerce. They sent briefs and references; I built the posts and stories in Illustrator and Photoshop, through rounds of review. No web work for clients: my web skills came from my own projects.",
       "technologies": [
         "illustrator",
-        "photoshop"
+        "photoshop",
+        "figma"
       ],
       "skills": [
         "graphic-design",
@@ -740,7 +741,8 @@
         "react",
         "typescript",
         "html",
-        "css"
+        "css",
+        "claude"
       ],
       "skills": [
         "ui-design",
@@ -1100,6 +1102,16 @@
     {
       "slug": "github-copilot",
       "name": "GitHub Copilot",
+      "category": "tool"
+    },
+    {
+      "slug": "figma",
+      "name": "Figma",
+      "category": "design"
+    },
+    {
+      "slug": "claude",
+      "name": "Claude",
       "category": "tool"
     }
   ],
