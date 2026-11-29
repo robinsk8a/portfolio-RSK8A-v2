@@ -26,6 +26,27 @@ const twinkle = new Map(ids.map((id) => {
 }));
 const pct = (id: string) => ({ left: `${(sky.get(id)!.x / SKY.w) * 100}%`, top: `${(sky.get(id)!.y / SKY.h) * 100}%` });
 
+/** Day star chart: marker per kind, drawn like a printed chart (size = importance). */
+function Marker({ kind, x, y, selected }: { kind: EvidenceKind; x: number; y: number; selected: boolean }) {
+  return (
+    <g className="hc__mark">
+      {selected ? <circle className="hc__m-sel" cx={x} cy={y} r={kind === 'project' ? 4.2 : 2.8} /> : null}
+      {kind === 'project' ? (
+        <>
+          <circle className="hc__m-ring" cx={x} cy={y} r={2.4} />
+          <circle className="hc__m-dot" cx={x} cy={y} r={1.2} />
+        </>
+      ) : kind === 'outcome' ? (
+        <circle className="hc__m-dot" cx={x} cy={y} r={1} />
+      ) : (
+        <circle className="hc__m-dot hc__m-dot--small" cx={x} cy={y} r={kind === 'skill' ? 0.65 : 0.5} />
+      )}
+    </g>
+  );
+}
+
+const COLS = 'ABCDEFGH';
+
 /** A long, thin diamond: a spike that tapers to nothing at both ends. */
 const spike = (x: number, y: number, len: number, w: number, vertical: boolean) => vertical
   ? `M${x},${y - len} L${x + w},${y} L${x},${y + len} L${x - w},${y} Z`
@@ -124,6 +145,20 @@ export function HeroConstellation() {
               </radialGradient>
             ))}
           </defs>
+          {/* Day: the sky becomes a plain black-and-white map sheet: a frame and a faint grid, nothing else. */}
+          <g className="hc__day hc__chart">
+            <rect className="hc__paper" x="-3.5" y="-3.5" width="107" height="82" />
+            <rect className="hc__border" x="0" y="0" width="100" height="75" />
+            <path className="hc__grid" d={`${[1, 2, 3, 4, 5, 6, 7].map((i) => `M${i * 12.5} 0V75`).join(' ')} ${[1, 2, 3, 4, 5].map((i) => `M0 ${i * 12.5}H100`).join(' ')}`} />
+            <ellipse className="hc__great" cx="50" cy="37.5" rx="47" ry="30" transform="rotate(-14 50 37.5)" />
+            <circle className="hc__great hc__great--s" cx="50" cy="37.5" r="22" />
+            <path className="hc__ticks" d={`${Array.from({ length: 41 }, (_, i) => `M${i * 2.5} 0v${i % 5 === 0 ? 1.4 : 0.7} M${i * 2.5} 75v${i % 5 === 0 ? -1.4 : -0.7}`).join(' ')} ${Array.from({ length: 31 }, (_, i) => `M0 ${i * 2.5}h${i % 5 === 0 ? 1.4 : 0.7} M100 ${i * 2.5}h${i % 5 === 0 ? -1.4 : -0.7}`).join(' ')}`} />
+            {COLS.split('').map((c, i) => <text key={c} className="hc__axis" x={6.25 + i * 12.5} y="-0.6" textAnchor="middle">{c}</text>)}
+            {[1, 2, 3, 4, 5, 6].map((n) => <text key={n} className="hc__axis" x="-0.9" y={6.25 + (n - 1) * 12.5 + 0.8} textAnchor="end">{n}</text>)}
+            <path className="hc__north" d="M95 9.5V3.2 M95 3.2l-1.3 2 M95 3.2l1.3 2" />
+            <text className="hc__axis" x="95" y="12.6" textAnchor="middle">N</text>
+            <text className="hc__title" x="2.6" y="72.6">EVIDENCE · STAR MAP</text>
+          </g>
           <path className="hc__lines" d={lines} />
           {drawOrder.map((id) => {
             const n = evidence.nodes.get(id)!;
@@ -141,6 +176,7 @@ export function HeroConstellation() {
             return (
               <g key={id} className="hc__star" data-kind={n.kind} data-on={on} data-selected={isSelected} data-hover={hover === id}
                 onClick={() => select(id)} onPointerEnter={() => setHover(id)} onPointerLeave={() => setHover(null)}>
+                <g className="hc__night">
                 {n.kind === 'project' ? (
                   <circle className="hc__ripple" cx={x} cy={y} r={HALO.project * 0.7} style={{ animationDelay: `${0.6 + projectOrder.indexOf(id) * 0.3}s` }} />
                 ) : null}
@@ -152,6 +188,8 @@ export function HeroConstellation() {
                   ) : null}
                   </g>
                 </g>
+                </g>
+                <g className="hc__day"><Marker kind={n.kind} x={x} y={y} selected={isSelected} /></g>
               </g>
             );
           })}

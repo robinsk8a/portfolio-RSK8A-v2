@@ -419,3 +419,27 @@ ul.row, ol.row, ul.cards { list-style: none; margin: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .trail-sign__hang, .trail-sign__fly { animation: none; } }
 .contact__nudge { color: var(--ink-muted); max-width: 48ch; }
 .contact-other__handle { color: var(--ink); font-weight: 600; }
+
+/* Star map: at night the graph is a glowing sky; by day it becomes a printed black-and-white star chart with names on. */
+.hc { --night: 1; }
+[data-theme="light"] .hc { --night: 0; --chart-ink: #0a0a0a; --chart-paper: #ffffff; }
+.hc__night { opacity: var(--night); transition: opacity 900ms ease; }
+.hc__day { opacity: calc(1 - var(--night)); transition: opacity 900ms ease; }
+.hc__paper { fill: var(--chart-paper); stroke: var(--chart-ink); stroke-width: .35; }
+.hc__grid { fill: none; stroke: var(--chart-ink); stroke-width: .08; opacity: .16; }
+.hc__border { fill: none; stroke: var(--chart-ink); stroke-width: .18; }
+.hc__great { fill: none; stroke: var(--chart-ink); stroke-width: .12; opacity: .45; stroke-dasharray: 1.6 .9; } .hc__great--s { opacity: .25; }
+.hc__ticks { stroke: var(--chart-ink); stroke-width: .14; }
+.hc__axis { fill: var(--chart-ink); font: 2.1px var(--font-mono); opacity: .75; }
+.hc__north { fill: none; stroke: var(--chart-ink); stroke-width: .3; stroke-linecap: round; stroke-linejoin: round; }
+.hc__title { fill: var(--chart-ink); font: 600 1.9px var(--font-mono); letter-spacing: .35px; opacity: .8; }
+.hc__m-dot { fill: var(--chart-ink); } .hc__m-ring { fill: var(--chart-paper); stroke: var(--chart-ink); stroke-width: .35; }
+.hc__m-sel { fill: none; stroke: var(--chart-ink); stroke-width: .55; }
+.hc__mark { opacity: .7; transition: opacity 240ms ease; }
+.hc__star[data-on="true"] .hc__mark, .hc__star[data-hover="true"] .hc__mark, .hc__star[data-kind="project"] .hc__mark { opacity: 1; }
+[data-theme="light"] .hc__lines { stroke: var(--chart-ink); stroke-width: .3; opacity: 1; }
+/* Day: no glow rings pulsing around the projects, the chart stays still and crisp. */
+[data-theme="light"] .hc__ripple { display: none; }
+@media (prefers-reduced-motion: reduce) { .hc__night, .hc__day { transition: none; } }
+[data-theme="light"] .hc__star, [data-theme="light"] .hc__star[data-kind="project"] { opacity: 1; }
+[data-theme="light"] .hc__frame { margin: 14px 0; }
