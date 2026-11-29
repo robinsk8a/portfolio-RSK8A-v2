@@ -50,6 +50,9 @@ h1, h2, h3, p, dl, dd, ul { margin: 0; }
 @media (min-width: 48em) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .page-head .r8-scene__body { padding: 56px 0 96px; }
 .page-head--trees .r8-scene__body { padding-bottom: 190px; }
+.page-head--pier .r8-scene__body { min-height: 400px; }
+.page-head--pier .page-head__camp { top: -20px; }
+@media (max-width: 59.99em) { .page-head--pier .r8-scene__body { min-height: 0; } }
 .page-head__text { position: relative; z-index: 1; }
 .page-head__camp { position: absolute; right: 1%; top: 24px; width: clamp(260px, calc(100vw - 800px), 600px); }
 @media (max-width: 59.99em) { .page-head__camp { display: none; } }

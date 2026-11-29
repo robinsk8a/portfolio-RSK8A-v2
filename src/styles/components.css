@@ -342,3 +342,47 @@ a.r8-stock:hover .r8-stock__badge { transform: translateY(-2px) scale(1.05); }
 @keyframes camp-wind { 0%, 24% { opacity: 0; transform: translateX(60px); } 32% { opacity: .85; } 52% { opacity: .85; } 62%, 100% { opacity: 0; transform: translateX(-80px); } }
 @keyframes camp-seed { 0%, 26% { opacity: 0; transform: translateX(0); } 32% { opacity: .9; } 62% { opacity: .9; } 70%, 100% { opacity: 0; transform: translateX(-340px) translateY(-14px); } }
 @media (prefers-reduced-motion: reduce) { .camp * { animation: none !important; } .camp__night, .camp__day { transition: none; } .camp__smoke, .camp__wind, .camp__spark { display: none; } .camp__flip { opacity: 0; } }
+
+/* ---------- LanternPier: the work as four lanterns on a pier, one link per case ---------- */
+.pier { --night: 1; --c-lake-0: #123e48; --c-lake-1: #061a20; --c-glow: #3fd6bd; --p-hill: #0e2a33; --p-pine: #0b2528; --p-deck: #4a3425; --p-deck-front: #2f2017; --p-pile: #24180f; --p-post: #2f2017; --p-clay: #a8432f; --p-paper: #e8dcc0; --p-teal: #2a8a80; --p-cap: #1b120c; --p-boat: #6b4630; --p-rib: rgba(0,0,0,.28); --p-far-wall: #3d2c22; --p-far-roof: #1d1511; --p-bank: #0f2a2c; }
+[data-theme="light"] .pier { --night: 0; --c-lake-0: #a6d9d4; --c-lake-1: #5fb0b2; --p-hill: #bcd4c6; --p-pine: #5a9780; --p-deck: #c8935f; --p-deck-front: #94623a; --p-pile: #6e4a2f; --p-post: #7a5233; --p-clay: #d4573f; --p-paper: #fff0d2; --p-teal: #3fa89c; --p-cap: #5a3a26; --p-boat: #b9794a; --p-rib: rgba(90,40,20,.3); --p-far-wall: #b9794a; --p-far-roof: #6a4430; --p-bank: #7fa88a; }
+.pier { position: relative; }
+.pier__svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.pier__hill { fill: var(--p-hill); opacity: .85; } .pier__pine { fill: var(--p-pine); opacity: .9; }
+.pier__far-wall { fill: var(--p-far-wall); } .pier__far-roof { fill: var(--p-far-roof); } .pier__far-win { fill: #ffc873; }
+.pier__bank { fill: var(--p-bank); }
+.pier__deck { fill: var(--p-deck); } .pier__deck-front { fill: var(--p-deck-front); } .pier__planks { stroke: #000; stroke-width: 1; opacity: .25; }
+.pier__pile { fill: var(--p-pile); } .pier__rail { fill: var(--p-post); }
+.pier__ripple { stroke: #fff; stroke-width: 1.4; stroke-linecap: round; opacity: .45; fill: none; }
+.pier__boat { animation: pier-bob 5s ease-in-out infinite alternate; transform-origin: 102px 346px; }
+.pier__boat-hull { fill: var(--p-boat); } .pier__boat-line { fill: none; stroke: var(--p-cap); stroke-width: 1.4; opacity: .6; } .pier__oar { stroke: var(--p-post); stroke-width: 2; stroke-linecap: round; }
+.pier__post { fill: var(--p-post); } .pier__arm { fill: none; stroke: var(--p-post); stroke-width: 3; stroke-linecap: round; }
+.pier__cap { fill: var(--p-cap); } .pier__cord, .pier__tassel { stroke: var(--p-cap); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.pier__rib { fill: none; stroke: var(--p-rib); stroke-width: 1.2; }
+.pier__lit { fill: #ffc873; }
+.pier__night { opacity: var(--night); transition: opacity 900ms ease; }
+.pier__glints path { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; fill: none; opacity: 0; animation: cabin-glint 5.5s ease-in-out infinite; }
+[data-theme="dark"] .pier__glints path { stroke: var(--c-glow); }
+.pier__lakeglow { animation: r8-breathe 7s ease-in-out infinite alternate; }
+.pier__reflection path { stroke: #ffc873; stroke-width: 2; stroke-linecap: round; fill: none; opacity: .6; animation: pier-shimmer 3.4s ease-in-out infinite alternate; }
+.pier__reflection ellipse { animation: pier-shimmer 3.4s ease-in-out infinite alternate; }
+
+/* Lanterns: a slow breeze sway, brighter and a little larger when picked. */
+.pier__sway { animation: pier-sway 6s ease-in-out var(--sway-delay, 0s) infinite alternate; }
+.pier__body { transition: transform 300ms cubic-bezier(.34,1.56,.64,1), filter 300ms ease; }
+.pier__lantern[data-active="true"] .pier__body { transform: scale(1.14); filter: brightness(1.12); }
+.pier__halo { transition: transform 300ms ease; transform-box: fill-box; transform-origin: center; }
+.pier__lantern[data-active="true"] .pier__halo { transform: scale(1.3); }
+.pier__reflection[data-active="true"] ellipse { filter: brightness(1.3); }
+
+/* The click targets and their names. */
+.pier__link { position: absolute; z-index: 3; display: block; border-radius: 14px; }
+.pier__link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.pier__tip { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translate(-50%,4px); display: flex; flex-direction: column; align-items: center; gap: 1px; white-space: nowrap; padding: 5px 12px; border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); font: var(--text-small); opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; }
+.pier__tip-n { font: var(--text-label, 600 11px/1 var(--font-mono)); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-subtle); }
+.pier__link:hover .pier__tip, .pier__link:focus-visible .pier__tip { opacity: 1; transform: translate(-50%,0); }
+
+@keyframes pier-sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+@keyframes pier-bob { from { transform: translateY(-1px) rotate(-1deg); } to { transform: translateY(2px) rotate(1deg); } }
+@keyframes pier-shimmer { from { opacity: .4; } to { opacity: .95; } }
+@media (prefers-reduced-motion: reduce) { .pier * { animation: none !important; transition: none !important; } }

@@ -1,4 +1,4 @@
-import { Button, CaseCards, Scene } from '../components';
+import { Button, CaseCards, LanternPier, Scene } from '../components';
 import { Layout } from '../components/Layout';
 import { Footer } from '../components/Footer';
 import { casesIntro, cta } from '../content/site';
@@ -6,8 +6,9 @@ import { casesIntro, cta } from '../content/site';
 export default function Work() {
   return (
     <Layout title="Work · Robinson Ochoa" footer={<Footer />}>
-      <Scene as="header" tone="dusk" stars={60} seed={20261022} maxY={70} className="page-head">
-        <div className="wrap stack">
+      <Scene as="header" tone="dusk" stars={60} seed={20261022} maxY={70} className="page-head page-head--pier">
+        <LanternPier className="page-head__camp" />
+        <div className="wrap stack page-head__text">
           <p className="label hero__kicker">{`// Selected work`}</p>
           <h1 className="hero__title hero__title--md">Case studies</h1>
           <p className="body-lg hero__lead">{casesIntro.line}</p>
