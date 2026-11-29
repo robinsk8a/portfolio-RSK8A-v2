@@ -269,3 +269,76 @@ a.r8-stock:hover .r8-stock__badge { transform: translateY(-2px) scale(1.05); }
 @keyframes cabin-speck { 0% { transform: translate(0,0); opacity: 0; } 12% { opacity: .95; } 100% { transform: translate(18px,-86px); opacity: 0; } }
 @keyframes cabin-bird { 0% { transform: translate(-40px,70px); opacity: 0; } 6%,92% { opacity: .8; } 50% { transform: translate(330px,44px); } 100% { transform: translate(700px,62px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cabin * { animation: none !important; } .cabin__night, .cabin__day, .cabin__light { transition: none; } .cabin__smoke, .cabin__bird { display: none; } .cabin__speck { opacity: 0; } }
+
+/* ---------- BookBonfire: the story as a camp (fire at night with the book closed; embers and an open book by day) ---------- */
+.camp { --night: 1; --k-ground-0: #123036; --k-ground-1: #0a1f26; --k-hill: #0e2a33; --k-pine: #0b2528; --k-log: #3d2819; --k-cut: #6b4a30; --k-ring: #4e3624; --k-stone: #34464a; --k-ash: #2a2a2a; --k-fire-log: #2d1d12; --k-cover: #8c3b2a; --k-cover-dark: #5e2619; --k-gilt: #e9c46a; --k-page: #efe5cf; --k-text: #9a8e78; --k-mug: #d9d2c4; --k-smoke: #b9c4c2; --k-tuft: #2d5a4a; --k-line: #2b1710; pointer-events: none; }
+[data-theme="light"] .camp { --night: 0; --k-ground-0: #b4d3b9; --k-ground-1: #8fbf9c; --k-hill: #c3d9c8; --k-pine: #4f8a73; --k-log: #8a5e3c; --k-cut: #d2a574; --k-ring: #a8764a; --k-stone: #9ea8a3; --k-ash: #8d8d88; --k-fire-log: #3a2b22; --k-cover: #a8432f; --k-cover-dark: #7a2d1f; --k-text: #8a7f6a; --k-smoke: #8f9f9d; --k-tuft: #3f7a62; --k-line: #4a2418; }
+.camp__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.camp__hill { fill: var(--k-hill); opacity: .85; } .camp__pine { fill: var(--k-pine); }
+.camp__log { fill: var(--k-log); } .camp__cut { fill: var(--k-cut); } .camp__ring { fill: none; stroke: var(--k-ring); stroke-width: 1.2; }
+.camp__mug { fill: var(--k-mug); } .camp__mug-handle { fill: none; stroke: var(--k-mug); stroke-width: 2; }
+.camp__lamp { fill: #1b1410; stroke: #0b0807; stroke-width: 1; }
+.camp__stone { fill: var(--k-stone); } .camp__ash-bed { fill: var(--k-ash); opacity: .55; } .camp__ash { fill: var(--k-ash); }
+.camp__fire-log { fill: var(--k-fire-log); } .camp__fire-log--back { opacity: .9; }
+.camp__book-shadow { fill: #000; opacity: .28; }
+
+.camp__night { opacity: var(--night); transition: opacity 900ms ease; }
+.camp__day { opacity: calc(1 - var(--night)); transition: opacity 900ms ease; }
+
+/* Night: flames, glow, sparks. */
+.camp__flame { transform-box: fill-box; transform-origin: 50% 100%; }
+.camp__flame--a { fill: #ff7a2f; animation: camp-flame 1.7s ease-in-out infinite; }
+.camp__flame--b { fill: #ffb347; animation: camp-flame 1.3s ease-in-out -.4s infinite; }
+.camp__flame--c { fill: #fff0b8; animation: camp-flame 1.1s ease-in-out -.7s infinite; }
+.camp__fire-glow { animation: camp-glow 2.2s ease-in-out infinite alternate; }
+.camp__spark { fill: #ffc069; opacity: 0; animation: cabin-speck 4s ease-out infinite; }
+.camp__lamp-glow { animation: camp-glow 3s ease-in-out infinite alternate; }
+
+/* Day: the dead fire. */
+.camp__live { fill: #ff7a2f; animation: camp-live 3.2s ease-in-out infinite; } .camp__live--b { animation-delay: -1.1s; } .camp__live--c { animation-delay: -2.1s; }
+.camp__smoke circle { fill: var(--k-smoke); opacity: 0; transform-box: fill-box; transform-origin: center; animation: camp-smoke 12.8s linear infinite; }
+.camp__tufts path { fill: none; stroke: var(--k-tuft); stroke-width: 1.8; stroke-linecap: round; }
+.camp__flower { fill: #fff; opacity: .9; }
+
+/* Book. */
+.camp__cover, .camp__cover-edge { fill: var(--k-cover); } .camp__cover-edge { fill: var(--k-cover-dark); }
+.camp__spine { fill: var(--k-cover-dark); }
+.camp__pages { fill: var(--k-page); filter: brightness(.9); }
+.camp__page { fill: var(--k-page); } .camp__page--turn { filter: brightness(1.03); }
+.camp__text { fill: none; stroke: var(--k-text); stroke-width: 2.2; stroke-linecap: round; opacity: .8; }
+.camp__fold { stroke: #000; stroke-width: 1.4; opacity: .35; }
+.camp__gilt { fill: none; stroke: var(--k-gilt); stroke-width: 2; stroke-linecap: round; } .camp__gilt-fill { fill: none; stroke: var(--k-gilt); stroke-width: 2; }
+.camp__ribbon { fill: none; stroke: #d8584a; stroke-width: 3; stroke-linecap: round; }
+.camp__stroke { stroke: var(--k-line); stroke-width: 1.8; stroke-linejoin: round; }
+.camp__hatch, .camp__page-lines { fill: none; stroke: var(--k-line); stroke-width: 1.2; opacity: .55; stroke-linecap: round; }
+.camp__cover--top { filter: brightness(1.18); }
+.camp__blades path { fill: none; stroke: var(--k-tuft); stroke-width: 2; stroke-linecap: round; }
+.camp__sheen { opacity: calc(var(--night) * .45); }
+
+/* The turning page: calm for a while, a flutter when the gust arrives, then it folds over the spine. One 12 s loop. */
+.camp__flip { transform-origin: 214px 360px; animation: camp-flip 12s ease-in-out infinite; }
+.camp__wind { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; opacity: 0; animation: camp-wind 12s ease-in-out infinite; }
+.camp__wind path { opacity: .55; }
+.camp__seed { fill: #fff; stroke: none; animation: camp-seed 12s ease-in-out infinite; opacity: 0; }
+
+@keyframes camp-flame { 0%,100% { transform: scale(1, 1) skewX(0); } 25% { transform: scale(.94, 1.1) skewX(-4deg); } 55% { transform: scale(1.04, .92) skewX(3deg); } 80% { transform: scale(.97, 1.06) skewX(-2deg); } }
+@keyframes camp-glow { from { opacity: .72; } to { opacity: 1; } }
+@keyframes camp-live { 0%,100% { opacity: .2; } 45% { opacity: .95; } 70% { opacity: .4; } }
+@keyframes camp-smoke { 0% { transform: translate(0,0) scale(.5); opacity: 0; } 12% { opacity: .55; } 100% { transform: translate(-46px,-100px) scale(2.2); opacity: 0; } }
+@keyframes camp-flip {
+  0%, 28% { transform: scaleX(1) skewY(0); opacity: 1; }
+  31% { transform: scaleX(.995) skewY(-1.5deg); }
+  34% { transform: scaleX(1) skewY(0); }
+  37% { transform: scaleX(.99) skewY(-2.2deg); }
+  40% { transform: scaleX(1) skewY(0); }
+  46% { transform: scaleX(.9) skewY(-5deg); }
+  54% { transform: scaleX(.08) skewY(-8deg); }
+  62% { transform: scaleX(-.85) skewY(-3deg); }
+  66%, 88% { transform: scaleX(-1) skewY(0); opacity: 1; }
+  94% { transform: scaleX(-1) skewY(0); opacity: 0; }
+  96% { transform: scaleX(1) skewY(0); opacity: 0; }
+  100% { transform: scaleX(1) skewY(0); opacity: 1; }
+}
+@keyframes camp-wind { 0%, 24% { opacity: 0; transform: translateX(60px); } 32% { opacity: .85; } 52% { opacity: .85; } 62%, 100% { opacity: 0; transform: translateX(-80px); } }
+@keyframes camp-seed { 0%, 26% { opacity: 0; transform: translateX(0); } 32% { opacity: .9; } 62% { opacity: .9; } 70%, 100% { opacity: 0; transform: translateX(-340px) translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) { .camp * { animation: none !important; } .camp__night, .camp__day { transition: none; } .camp__smoke, .camp__wind, .camp__spark { display: none; } .camp__flip { opacity: 0; } }

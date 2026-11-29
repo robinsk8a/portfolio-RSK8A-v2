@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ConfidenceBadge, ExternalLink, Scene } from '../components';
+import { BookBonfire, ConfidenceBadge, ExternalLink, Scene } from '../components';
 import { Layout } from '../components/Layout';
 import { Footer } from '../components/Footer';
 import { chapters, formatPeriod, throughLine } from '../content/story';
@@ -16,7 +16,8 @@ export default function Story() {
   return (
     <Layout title="Story · Robinson Ochoa" footer={<Footer />}>
       <Scene as="header" tone="dusk" stars={60} seed={20261026} maxY={70} className="page-head">
-        <div className="wrap stack">
+        <BookBonfire className="page-head__camp" />
+        <div className="wrap stack page-head__text">
           <p className="label hero__kicker">{`// Story`}</p>
           <h1 className="hero__title hero__title--md">The scenic route to design engineering.</h1>
           <p className="body-lg hero__lead">{throughLine}</p>

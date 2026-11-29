@@ -1,20 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTheme } from '../hooks/useTheme';
-
-/** One layered pine: three tiers narrowing to a tip. x is the trunk, base the ground line. */
-function pine(x: number, base: number, h: number, w: number) {
-  const t = (k: number) => (base - h * k).toFixed(1);
-  const r = (k: number) => (w * k).toFixed(1);
-  const side = (s: 1 | -1) => [
-    `${(x + s * w * 0.3).toFixed(1)},${t(0.62)}`, `${(x + s * w * 0.14).toFixed(1)},${t(0.62)}`,
-    `${(x + s * w * 0.4).toFixed(1)},${t(0.32)}`, `${(x + s * w * 0.18).toFixed(1)},${t(0.32)}`,
-    `${(x + s * w * 0.5).toFixed(1)},${t(0.04)}`,
-  ];
-  void r;
-  const right = side(1);
-  const left = side(-1).reverse();
-  return `M${x},${t(1)} L${right.join(' L')} L${left.join(' L')} Z`;
-}
+import { pine } from '../lib/pine';
 
 const PINES_BACK: [number, number, number, number][] = [[150, 236, 96, 50], [188, 226, 120, 58], [418, 232, 100, 52], [598, 262, 84, 44], [48, 262, 70, 38]];
 const PINES_FRONT: [number, number, number, number][] = [[112, 258, 86, 46], [452, 246, 74, 40], [86, 266, 56, 32], [560, 268, 62, 34]];

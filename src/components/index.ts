@@ -21,3 +21,4 @@ export { About } from './About';
 export { TrailSign } from './TrailSign';
 export { HeroConstellation } from './HeroConstellation';
 export { HeroCabin } from './HeroCabin';
+export { BookBonfire } from './BookBonfire';
