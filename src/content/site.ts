@@ -84,6 +84,7 @@ export const honesty = 'Every number here is my own measurement or estimate, lab
 
 /* Home is the brand mark, as on most sites; "Work" is the case-study index and stays active on each case. */
 export const navItems = [
+  { label: 'Home', to: '/' },
   { label: 'Work', to: '/work' },
   { label: 'Story', to: '/story' },
   { label: 'Evidence', to: '/evidence' },
