@@ -30,9 +30,13 @@ h1, h2, h3, p, dl, dd, ul { margin: 0; }
 
 /* Hero and page heads */
 .hero .r8-scene__body { padding: 72px 0 220px; }
-.hero__orb { position: absolute; right: 14%; top: 96px; z-index: 3; }
-/* Phones: the orb moves to the corner so it never covers the headline. */
-@media (max-width: 47.99em) { .hero__orb { right: var(--space-4); top: var(--space-4); transform: scale(.75); transform-origin: top right; } }
+/* The dial's centre sits near the hero's top-right corner; the far body is clipped by the scene, off-screen. */
+.hero__dial { --dial: clamp(240px, 32vw, 460px); position: absolute; width: var(--dial); height: var(--dial); right: calc(var(--dial) * -.3); top: calc(var(--dial) * -.49); }
+.hero__inner { position: relative; z-index: 1; }
+.hero__cabin { position: absolute; right: 1%; top: 250px; width: clamp(260px, calc(100vw - 800px), 640px); }
+/* Narrower than this the headline owns the width; the cabin steps aside. */
+@media (max-width: 59.99em) { .hero__cabin { display: none; } }
+@media (max-width: 47.99em) { .hero__dial { --dial: 260px; right: -85px; top: -150px; } .hero__dial .dial__ring { opacity: .6; } }
 .hero__inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
 .hero__kicker { color: var(--primary-strong); }
 .hero__title { font-family: var(--font-display); font-weight: 600; font-size: clamp(40px, 7vw, 72px); line-height: 1; letter-spacing: -0.03em; max-width: 13ch; text-wrap: balance; }

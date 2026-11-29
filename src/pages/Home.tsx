@@ -1,4 +1,4 @@
-import { About, Button, CaseCards, ConfidenceBadge, Facts, Scene, SectionLabel, ThemeToggle } from '../components';
+import { About, Button, CaseCards, ConfidenceBadge, Facts, Scene, SectionLabel, SunMoonDial, HeroCabin } from '../components';
 import { Layout } from '../components/Layout';
 import { Footer } from '../components/Footer';
 import { casesIntro, cta, hero, statOutcomes, steps } from '../content/site';
@@ -14,7 +14,8 @@ export default function Home() {
   return (
     <Layout title="Robinson Ochoa · Design engineer" footer={<Footer />}>
       <Scene as="header" tone="dusk" silhouette="trees" blend="work" stars={70} seed={20261022} maxY={66} fireflies className="hero">
-        <ThemeToggle className="hero__orb" />
+        <HeroCabin className="hero__cabin" />
+        <SunMoonDial className="hero__dial" />
         <div className="wrap hero__inner">
           <p className="label hero__kicker">{`// ${hero.kicker}`}</p>
           <h1 className="hero__title">{hero.before}<span className="hero__em">{hero.emphasis}</span></h1>

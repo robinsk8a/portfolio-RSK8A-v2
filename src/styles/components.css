@@ -174,6 +174,22 @@ a.r8-card:hover { background: var(--surface-raised); }
 .r8-orb--sm:focus-visible .r8-orb__cur { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--focus-ring); }
 @media (prefers-reduced-motion: reduce) { .r8-orb__body, .r8-orb__tip { transition: none; } .r8-orb:hover .r8-orb__tip, .r8-orb:focus-visible .r8-orb__tip { transition-delay: 0s; } }
 
+/* Sun/moon dial: a ring in the hero corner. The ring sits behind the copy; only the button is clickable. */
+.dial { pointer-events: none; }
+.dial__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dial__rot { transform-origin: 500px 500px; transform: rotate(calc(var(--turn) * 180deg + var(--nudge, 0deg))); transition: transform 1100ms cubic-bezier(.6,0,.2,1); }
+.dial:has(.dial__btn:hover) .dial__rot, .dial:has(.dial__btn:focus-visible) .dial__rot { --nudge: 9deg; transition-duration: 500ms; }
+.dial__ring { fill: none; stroke: var(--border-strong); stroke-width: 3; opacity: .95; }
+.dial__tick { fill: none; stroke: var(--ink-muted); stroke-width: 4; stroke-linecap: round; opacity: .55; }
+.dial__sun { fill: var(--sun); stroke: var(--accent); stroke-width: 4; }
+.dial__moon > circle:first-child { fill: var(--moon); stroke: var(--border-strong); stroke-width: 4; }
+.dial__crater { fill: #1b3a40; opacity: .14; }
+.dial__btn { position: absolute; z-index: 3; width: 20%; aspect-ratio: 1; transform: translate(-50%,-50%); padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; pointer-events: auto; color: inherit; }
+.dial__btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.dial__tip { position: absolute; top: calc(100% + 4px); left: 50%; transform: translate(-50%,4px); white-space: nowrap; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); font: var(--text-small); opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; }
+.dial__btn:hover .dial__tip, .dial__btn:focus-visible .dial__tip { opacity: 1; transform: translate(-50%,0); transition-delay: 300ms; }
+@media (prefers-reduced-motion: reduce) { .dial__rot, .dial__tip { transition: none; } }
+
 /* ---------- CardStock (tactile, cardboard-like card) ---------- */
 .r8-stock { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-3); box-sizing: border-box; max-width: 380px; padding: 36px 28px 28px; border-radius: 28px; background: linear-gradient(160deg, var(--s-hi), var(--s-lo)); color: var(--s-ink); border: 1px solid var(--s-edge); text-decoration: none; box-shadow: var(--shadow-card); transition: transform 240ms cubic-bezier(.34,1.56,.64,1), box-shadow 240ms cubic-bezier(.34,1.56,.64,1); }
 @media (hover: hover) {
@@ -202,3 +218,54 @@ a.r8-stock:hover .r8-stock__badge { transform: translateY(-2px) scale(1.05); }
 .r8-stock__outcome { margin: 0; width: 100%; padding-top: var(--space-3); border-top: 1px solid var(--s-rule); font: 600 14px/20px var(--font-sans); color: var(--s-ink); }
 .r8-stock__link { color: var(--s-link); font: 600 14px/20px var(--font-sans); }
 @media (prefers-reduced-motion: reduce) { .r8-stock, .r8-stock__badge { transition: none; } a.r8-stock:hover, a.r8-stock:active, a.r8-stock:hover .r8-stock__badge { transform: none; } }
+
+/* ---------- HeroCabin: the home page as a place (cabin on a lake) ---------- */
+.cabin { --c-lake-0: #123e48; --c-lake-1: #061a20; --c-glow: #3fd6bd; --c-land: #0b2326; --c-hill: #0e2a33; --c-hill-near: #0c2429; --c-pine: #08201f; --c-pine-far: #0d2b2b; --c-wall: #5b3a26; --c-plank: #3d2618; --c-roof: #241812; --c-eave: #120c09; --c-stone: #3a3b3b; --c-glass: #10272b; --c-win: #ffc873; --c-dock: #2c1e15; --c-smoke: #cfd8d6; pointer-events: none; }
+[data-theme="light"] .cabin { --c-lake-0: #a6d9d4; --c-lake-1: #5fb0b2; --c-land: #7fa88a; --c-hill: #bcd4c6; --c-hill-near: #a9c8b5; --c-pine: #2f6b5a; --c-pine-far: #5a9780; --c-wall: #b9794a; --c-plank: #8f5a35; --c-roof: #6a4430; --c-eave: #4a2e20; --c-stone: #8c8f8a; --c-glass: #bfe3e8; --c-dock: #8a6140; --c-smoke: #9db0ae; }
+.cabin__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cabin__hill { fill: var(--c-hill); opacity: .8; } .cabin__hill--near { fill: var(--c-hill-near); opacity: 1; }
+.cabin__land { fill: var(--c-land); }
+.cabin__pine { fill: var(--c-pine); } .cabin__pine--far { fill: var(--c-pine-far); }
+.cabin__wall { fill: var(--c-wall); } .cabin__planks { stroke: var(--c-plank); stroke-width: 1.2; opacity: .7; }
+.cabin__roof { fill: var(--c-roof); } .cabin__eave { fill: none; stroke: var(--c-eave); stroke-width: 5; stroke-linejoin: round; }
+.cabin__stone { fill: var(--c-stone); } .cabin__stone-cap { fill: var(--c-stone); filter: brightness(.82); }
+.cabin__door { fill: var(--c-plank); } .cabin__knob { fill: var(--c-win); } .cabin__sill, .cabin__step { fill: var(--c-eave); }
+.cabin__glass { fill: var(--c-glass); }
+.cabin__mullion { stroke: var(--c-eave); stroke-width: 2; fill: none; } .cabin__mullion--day { opacity: .8; }
+.cabin__glow-win { fill: var(--c-win); }
+.cabin__dock rect { fill: var(--c-dock); } .cabin__dock .cabin__lamp { fill: var(--c-eave); } .cabin__lamp-glow { fill: url(#cabin-warm); }
+.cabin__lake { opacity: .95; }
+
+/* Day/night cross-fade follows the page theme; the lights switch is its own layer. */
+/* Variables, not descendant selectors: the reflection is a <use> clone, and only inherited custom properties reach into it. */
+.cabin { --night: 1; --lit: 1; }
+[data-theme="light"] .cabin { --night: 0; }
+.cabin[data-lit="false"] { --lit: 0; }
+.cabin__night { opacity: var(--night); } .cabin__day { opacity: calc(1 - var(--night)); } .cabin__light { opacity: calc(var(--night) * var(--lit)); }
+.cabin__night, .cabin__day, .cabin__light { transition: opacity 900ms ease; }
+.cabin__flicker { animation: cabin-flicker 3.6s ease-in-out infinite; }
+.cabin__lakeglow { animation: r8-breathe 7s ease-in-out infinite alternate; }
+.cabin__refl { animation: cabin-wobble 6s ease-in-out infinite alternate; opacity: .34; }
+.cabin__glints path { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; fill: none; opacity: 0; animation: cabin-glint 5.5s ease-in-out infinite; }
+[data-theme="dark"] .cabin__glints path { stroke: var(--c-glow); }
+
+/* Smoke by day, embers and ash at night. */
+.cabin__smoke circle { fill: var(--c-smoke); opacity: 0; transform-box: fill-box; transform-origin: center; animation: cabin-smoke 11s linear infinite; }
+.cabin__speck { opacity: 0; animation: cabin-speck 6s ease-out infinite; }
+.cabin__speck--ember { fill: #ffa45c; } .cabin__speck--ash { fill: #c9c3bb; }
+.cabin__chimney-glow { animation: cabin-flicker 2.4s ease-in-out infinite; }
+.cabin__bird { fill: none; stroke: var(--c-eave); stroke-width: 1.6; stroke-linecap: round; opacity: 0; animation: cabin-bird 26s linear infinite; }
+.cabin__bird--b { animation-duration: 31s; }
+
+/* Click target for the lights: only live at night. */
+.cabin__btn { position: absolute; z-index: 3; left: 31%; top: 20%; width: 26%; height: 31%; padding: 0; border: 0; border-radius: 6px; background: none; pointer-events: auto; cursor: pointer; }
+.cabin__btn:disabled { pointer-events: none; cursor: default; }
+.cabin__btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+@keyframes cabin-flicker { 0%,100% { opacity: 1; } 18% { opacity: .82; } 34% { opacity: .96; } 52% { opacity: .76; } 74% { opacity: .94; } }
+@keyframes cabin-wobble { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+@keyframes cabin-glint { 0%,100% { opacity: 0; } 40%,60% { opacity: .7; } }
+@keyframes cabin-smoke { 0% { transform: translate(0,0) scale(.5); opacity: 0; } 12% { opacity: .75; } 100% { transform: translate(34px,-96px) scale(2.6); opacity: 0; } }
+@keyframes cabin-speck { 0% { transform: translate(0,0); opacity: 0; } 12% { opacity: .95; } 100% { transform: translate(18px,-86px); opacity: 0; } }
+@keyframes cabin-bird { 0% { transform: translate(-40px,70px); opacity: 0; } 6%,92% { opacity: .8; } 50% { transform: translate(330px,44px); } 100% { transform: translate(700px,62px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cabin * { animation: none !important; } .cabin__night, .cabin__day, .cabin__light { transition: none; } .cabin__smoke, .cabin__bird { display: none; } .cabin__speck { opacity: 0; } }
