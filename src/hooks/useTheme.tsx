@@ -4,6 +4,7 @@ import type { Theme } from '../types';
 const KEY = 'r8-theme';
 
 function read(): Theme {
+  if (typeof document === 'undefined') return 'dark';
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 }
 
@@ -12,15 +13,15 @@ const ThemeContext = createContext<ThemeValue | null>(null);
 
 /** Moonlit ('dark') or Daylight ('light'). The first value comes from the inline script in index.html. */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(read);
+  // Always 'dark' for the first render so it matches the prerendered HTML; the real theme is read right after hydration.
+  const [theme, setTheme] = useState<Theme>('dark');
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
+  useEffect(() => { setTheme(read()); }, []);
 
   const toggle = useCallback(() => {
     setTheme((current) => {
       const next: Theme = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem(KEY, next); } catch { /* storage can be blocked */ }
       return next;
     });

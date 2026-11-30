@@ -6,7 +6,7 @@
   "packageManager": "pnpm@12.15.0",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/placeholders.mjs --strict && tsc && vite build",
+    "build": "node scripts/placeholders.mjs --strict && tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc",
     "sync:story": "node scripts/sync-story.mjs",

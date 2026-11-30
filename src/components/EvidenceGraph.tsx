@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect as useLayoutEffectClient, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CardStock } from './CardStock';
 import { ConfidenceBadge } from './ConfidenceBadge';
@@ -12,6 +12,9 @@ const KIND_LABEL: Record<EvidenceKind, string> = { outcome: 'Outcome', project: 
 const COLUMNS = '(min-width: 56em)';
 
 interface Line { a: string; b: string; d: string }
+
+// useLayoutEffect warns when rendered on the server (prerender); there is nothing to measure there anyway.
+const useLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffectClient;
 
 /**
  * The evidence graph: outcomes, the projects behind them, and the skills and tools those projects used.
